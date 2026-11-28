@@ -202,8 +202,8 @@ footer{padding:55px max(8vw,24px);background:#d90000;color:#fff;display:flex;jus
 
 /* Identidad BizSoft: escudo principal + robot como asistente */
 .logo-header{
-    width:64px;
-    height:68px;
+    width:auto;
+    height:90px;
     object-fit:contain;
     border-radius:0;
     background:#fff;
