@@ -268,7 +268,7 @@ footer{padding:55px max(8vw,24px);background:#d90000;color:#fff;display:flex;jus
     overflow:visible !important;
 }
 .footer-marca img{
-    width:72px;
+    width:50px;
     height:auto !important;
     object-fit:contain !important;
 }
