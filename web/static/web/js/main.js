@@ -55,33 +55,7 @@ if (leadForm) {
  if(!abrir||!modal) return;
 
 
-document.addEventListener("DOMContentLoaded", function () {
-    const filtros = document.querySelectorAll(".biz-proyectos-filtros button");
-    const tarjetas = document.querySelectorAll(".biz-proyectos-card");
-
-    filtros.forEach(function (boton) {
-        boton.addEventListener("click", function () {
-            const categoria = boton.dataset.filtro;
-
-            filtros.forEach(function (filtro) {
-                filtro.classList.remove("filtro-activo");
-            });
-
-            boton.classList.add("filtro-activo");
-
-            tarjetas.forEach(function (tarjeta) {
-                const mostrar =
-                    categoria === "todos" ||
-                    tarjeta.dataset.categoria === categoria;
-
-                tarjeta.style.display = mostrar ? "" : "none";
-            });
-        });
-    });
-});
-
-    
- const close=()=>{modal.hidden=true;document.body.style.overflow=''};
+     const close=()=>{modal.hidden=true;document.body.style.overflow=''};
  abrir.addEventListener('click',()=>{modal.hidden=false;document.body.style.overflow='hidden'});
  cerrar.addEventListener('click',close); modal.addEventListener('click',e=>{if(e.target===modal) close()});
  calcular.addEventListener('click',()=>{
@@ -95,4 +69,59 @@ document.addEventListener("DOMContentLoaded", function () {
    resultado.innerHTML=`Estimación orientativa del próximo mes:<br><strong>${pred.toLocaleString('es-PE',{maximumFractionDigits:2})}</strong><br>Tendencia frente al último mes: ${pct>=0?'+':''}${pct.toFixed(1)}%. <small>Demo basada únicamente en tendencia histórica; un proyecto real incorporaría variables relevantes y evaluación del modelo.</small>`;
  });
  contacto.addEventListener('click',close);
+})();
+
+
+// BizzSoft: filtros y casos sectoriales en una ventana tipo video.
+(() => {
+    const filtros = document.querySelectorAll(".biz-proyectos-filtros button");
+    const tarjetas = document.querySelectorAll(".biz-proyectos-card");
+    filtros.forEach((boton) => {
+        boton.addEventListener("click", () => {
+            const categoria = boton.dataset.filtro;
+            filtros.forEach((f) => {
+                const activo = f === boton;
+                f.classList.toggle("filtro-activo", activo);
+                f.setAttribute("aria-pressed", activo ? "true" : "false");
+            });
+            tarjetas.forEach((tarjeta) => {
+                tarjeta.hidden = !(categoria === "todos" || tarjeta.dataset.categoria === categoria);
+            });
+        });
+    });
+
+    const modal = document.getElementById("biz-caso-modal");
+    if (!modal) return;
+    const titulo = document.getElementById("biz-caso-titulo");
+    const problema = document.getElementById("biz-caso-problema");
+    const impacto = document.getElementById("biz-caso-impacto");
+    const solucion = document.getElementById("biz-caso-solucion");
+    const contacto = document.getElementById("biz-caso-contacto");
+    const cerrar = modal.querySelector(".biz-caso-cerrar");
+    let focoAnterior = null;
+    function abrir(tarjeta) {
+        focoAnterior = document.activeElement;
+        titulo.textContent = tarjeta.dataset.titulo || "Caso sectorial";
+        problema.textContent = tarjeta.dataset.problema || "Problema frecuente del sector.";
+        impacto.textContent = tarjeta.dataset.impacto || "Impacto operativo o económico.";
+        solucion.textContent = tarjeta.dataset.solucion || "Evaluar una solución práctica con BizzSoft.";
+        const texto = `Hola BizzSoft, quiero conversar sobre este problema: ${titulo.textContent}. ${problema.textContent}`;
+        contacto.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+        cerrar.focus();
+    }
+    function cerrarModal() {
+        modal.hidden = true;
+        document.body.style.overflow = "";
+        if (focoAnterior && focoAnterior.focus) focoAnterior.focus();
+    }
+    tarjetas.forEach((tarjeta) => {
+        const play = tarjeta.querySelector(".biz-proyectos-video");
+        if (play) play.addEventListener("click", () => abrir(tarjeta));
+    });
+    cerrar.addEventListener("click", cerrarModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) cerrarModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) cerrarModal(); });
+    contacto.addEventListener("click", cerrarModal);
 })();

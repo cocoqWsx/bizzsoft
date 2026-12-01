@@ -633,3 +633,72 @@ footer p{color:var(--gris)!important}
         aspect-ratio: 16 / 9;
     }
 }
+
+
+
+/* BizzSoft: casos sectoriales en formato de miniatura tipo video */
+.biz-proyectos-section{padding:48px 20px;background:#fff;scroll-margin-top:85px}
+.biz-proyectos-intro{max-width:1080px;margin:0 auto 22px;text-align:left}
+.biz-proyectos-intro h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.8px;color:#d90000;margin:8px 0 10px}
+.biz-proyectos-intro>p:last-child{font-size:14px;line-height:1.65;color:#555;max-width:720px}
+.biz-proyectos-filtros{max-width:1080px;margin:0 auto 20px;display:flex;flex-wrap:wrap;gap:10px}
+.biz-proyectos-filtros button{background:#fff;color:#d90000;border:1px solid #e6a0a0;border-radius:5px;padding:8px 14px;font-size:12px;cursor:pointer;transition:all .2s ease}
+.biz-proyectos-filtros button:hover,.biz-proyectos-filtros button.filtro-activo{background:#d90000;color:#fff;border-color:#d90000}
+.biz-proyectos-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.biz-proyectos-card{min-width:0;border:1px solid #eee;border-radius:11px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.07);transition:transform .22s ease,box-shadow .22s ease}
+.biz-proyectos-card:hover{transform:translateY(-4px);box-shadow:0 9px 22px rgba(217,0,0,.12)}
+.biz-proyectos-video{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:0;background:#fff0f0;overflow:hidden;cursor:pointer;text-align:left}
+.biz-proyectos-video img{display:block;width:100%;height:100%!important;object-fit:cover!important;transition:transform .4s ease}
+.biz-proyectos-card:hover .biz-proyectos-video img{transform:scale(1.055)}
+.biz-video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;padding-left:3px;border-radius:50%;background:rgba(255,255,255,.97);color:#d90000;font-size:20px;box-shadow:0 2px 12px rgba(0,0,0,.24);transition:transform .2s ease}
+.biz-proyectos-card:hover .biz-video-play{transform:translate(-50%,-50%) scale(1.1)}
+.biz-video-label{position:absolute;left:9px;bottom:8px;padding:5px 7px;border-radius:4px;background:rgba(255,255,255,.92);color:#b70000;font-size:9px;font-weight:800;letter-spacing:.3px}
+.biz-proyectos-content{padding:11px 12px 13px}
+.biz-proyectos-content h3{margin:0 0 5px;color:#d90000;font-size:13px;line-height:1.35;letter-spacing:0}
+.biz-proyectos-content p{margin:0 0 5px;min-height:0;color:#777;font-size:11px;line-height:1.4}
+.biz-problema-resumen{display:block;color:#555;font-size:11px;line-height:1.45}
+.biz-proyectos-mas{text-align:center;margin-top:22px}
+.biz-proyectos-mas a{display:inline-block;padding:9px 25px;border:1px solid #d90000;border-radius:22px;color:#d90000;background:#fff;text-decoration:none;font-size:12px;transition:all .2s}
+.biz-proyectos-mas a:hover{background:#d90000;color:#fff}
+/* Caso ilustrativo tipo video al pulsar play */
+.biz-caso-modal[hidden]{display:none!important}
+.biz-caso-modal{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(35,0,0,.62);backdrop-filter:blur(5px)}
+.biz-caso-panel{position:relative;width:min(760px,100%);max-height:90vh;overflow:auto;padding:30px;background:#fff;border:1px solid #f4cccc;border-radius:18px;box-shadow:0 25px 80px rgba(0,0,0,.25);animation:bizCasoEntrada .25s ease}
+.biz-caso-cerrar{position:absolute;right:14px;top:12px;width:36px;height:36px;border:1px solid #f0caca;border-radius:50%;background:#fff;color:#d90000;font-size:25px;line-height:1;cursor:pointer}
+.biz-caso-panel h2{margin:6px 42px 18px 0;color:#d90000;font-size:clamp(24px,4vw,34px);line-height:1.2}
+.biz-caso-video-escena{position:relative;height:95px;margin:0 0 20px;border-radius:12px;overflow:hidden;background:linear-gradient(110deg,#fff4f4,#fbdada,#fff4f4);display:flex;align-items:center;justify-content:center}
+.biz-caso-pulso{position:absolute;width:140px;height:140px;border:2px solid rgba(217,0,0,.18);border-radius:50%;animation:bizCasoPulso 2s ease-out infinite}
+.biz-caso-icono{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#d90000;color:#fff;font-size:28px;font-weight:800}
+.biz-caso-timeline{position:absolute;left:0;right:0;bottom:0;height:4px;background:#f2baba}
+.biz-caso-timeline i{display:block;width:100%;height:100%;background:#d90000;transform-origin:left;animation:bizCasoProgreso 7s linear infinite}
+.biz-caso-pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.biz-caso-pasos article{padding:14px;border:1px solid #f1dada;border-radius:10px;background:#fffafa}
+.biz-caso-pasos article span{font-size:10px;font-weight:800;letter-spacing:.4px;color:#d90000}
+.biz-caso-pasos article p{margin:9px 0 0;color:#444;font-size:13px;line-height:1.55}
+.biz-caso-contacto{display:inline-block;margin-top:18px;padding:11px 18px;border-radius:7px;background:#d90000;color:#fff!important;text-decoration:none;font-weight:700;font-size:13px}
+.biz-caso-nota{margin:14px 0 0;color:#888;font-size:10px;line-height:1.5}
+@keyframes bizCasoEntrada{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bizCasoPulso{0%{transform:scale(.55);opacity:.8}100%{transform:scale(1.45);opacity:0}}
+@keyframes bizCasoProgreso{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@media(max-width:900px){.biz-proyectos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.biz-proyectos-section{padding:38px 15px}.biz-proyectos-grid{grid-template-columns:1fr;gap:14px}.biz-proyectos-content{padding:12px 14px 15px}.biz-caso-panel{padding:24px 18px}.biz-caso-pasos{grid-template-columns:1fr}.biz-caso-pasos article{padding:12px}}
+
+
+/* BIZSSOFT: POSICIONAMIENTO DE CONSULTORIA Y DIAGNOSTICO */
+.hero-bizsoft .hero-copy .hero-subtitulo-comercial {
+    font-weight: 600;
+}
+.hero-bizsoft .hero-copy .hero-descripcion {
+    max-width: 610px;
+}
+.hero-bizsoft .hero-confianza span {
+    font-weight: 500;
+}
+.v19-intro .v19-intro-inner > p:last-child {
+    max-width: 820px;
+    line-height: 1.75;
+}
+.conversion-v12 .conversion-v12-inner > p:not(.etiqueta):not(.microconfianza-v12) {
+    max-width: 760px;
+    line-height: 1.75;
+}

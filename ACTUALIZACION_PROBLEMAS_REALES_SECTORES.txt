@@ -1,0 +1,16 @@
+BIZSSOFT - ACTUALIZACIÓN: PROBLEMAS REALES POR SECTOR
+
+Esta carpeta contiene el proyecto completo basado en el ZIP que compartiste.
+
+Cambios incluidos:
+- Se conserva la estructura Django, backend, formulario, WhatsApp y páginas existentes.
+- La sección Proyectos ahora presenta problemas frecuentes por sector, en tarjetas tipo miniatura de video.
+- Filtros: Todas, Tecnología, Consultoría, Entidades Públicas y Combinados.
+- Al pulsar ▶ se abre una presentación ilustrativa tipo video con Problema, Impacto y Solución posible.
+- Se agregaron cuatro miniaturas SVG ilustradas y se reutilizan imágenes existentes del proyecto.
+- Logo del encabezado y pie actualizado a un escudo rojo con check de seguridad.
+
+IMPORTANTE:
+Las tarjetas y la ventana animada son una presentación tipo video; no son archivos MP4 ni testimonios reales. Los problemas son ejemplos realistas, no afirmaciones sobre clientes concretos. Para videos reales se deberán añadir clips MP4 o enlaces autorizados.
+
+Para actualizar GitHub: extrae el ZIP y sube los archivos modificados conservando las rutas, o usa Git para reemplazar tu copia local. No subas secretos, .env, tokens de Meta ni credenciales.

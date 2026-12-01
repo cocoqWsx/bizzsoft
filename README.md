@@ -17,3 +17,7 @@ Abre:
 http://127.0.0.1:8000/
 
 No uses Live Server para este proyecto.
+
+
+### Enfoque de consultoría BizzSoft
+La página comunica un enfoque de diagnóstico: identificar el problema, analizar sus causas y proponer una solución tecnológica, organizativa, estratégica o combinada según la necesidad.
