@@ -1,0 +1,23 @@
+ACTUALIZACION BIZSSOFT - CONSULTORIA PARA NEGOCIOS Y ENTIDADES PUBLICAS
+
+OBJETIVO
+La web comunica que BizzSoft ayuda a negocios y entidades públicas a identificar problemas, analizar causas y proponer acciones concretas. La alternativa puede ser organizativa, tecnológica o combinada.
+
+CAMBIOS
+- Se mantiene el logo existente (bizzsoft-logo-ciberseguridad_ok.png) sin modificar su archivo.
+- La sección de casos ahora incluye ejemplos para negocios y para entidades públicas.
+- Se incorporan casos de trámites sin seguimiento, solicitudes ciudadanas, mantenimiento de activos públicos, seguimiento de obras/servicios, gestión documental y revisión de requerimientos.
+- Al pulsar la miniatura con ▶ se abre una presentación del caso: problema, impacto, qué haría BizzSoft y mejora buscada.
+- Se agrega una explicación de cuatro etapas de consultoría: diagnóstico, análisis, propuesta e implementación/medición.
+- Se aclara que las propuestas para entidades públicas respetan las competencias y normas aplicables; BizzSoft no sustituye a las áreas responsables, supervisión técnica ni órganos de control.
+- Se conserva el filtro de categorías y el contacto por WhatsApp existente.
+
+ACTUALIZAR EN GITHUB
+1. Extraer el ZIP.
+2. Reemplazar en el repositorio los archivos manteniendo las carpetas y rutas.
+3. No subir archivos .env ni credenciales. No se incluyen en este ZIP.
+4. Confirmar cambios en la rama main y esperar el despliegue de Render.
+5. Recargar la web con Ctrl + F5.
+
+NOTA
+Los casos son ejemplos ilustrativos para explicar el alcance de una consultoría; no son testimonios de clientes ni prometen resultados garantizados. El alcance real se define luego del diagnóstico.

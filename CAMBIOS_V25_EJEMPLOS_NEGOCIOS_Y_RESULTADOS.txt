@@ -1,0 +1,8 @@
+BizzSoft — V25: consultoría enfocada en problemas y mejoras
+
+- Se reforzó el mensaje comercial: identificar el problema, analizar causas y ayudar a implementar una solución adecuada.
+- Se agregaron ejemplos ilustrativos de restaurante, salón, tienda online, servicios profesionales y pequeño negocio.
+- Cada caso explica problema, impacto, solución posible y mejora buscada.
+- Se añadió el campo “mejora que buscamos” al modal de casos.
+- Se conservó la referencia y el archivo de logo existente; no se rediseñó el logo.
+- Las situaciones son ejemplos frecuentes ilustrativos, no testimonios ni casos de clientes reales.

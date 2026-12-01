@@ -96,6 +96,7 @@ if (leadForm) {
     const problema = document.getElementById("biz-caso-problema");
     const impacto = document.getElementById("biz-caso-impacto");
     const solucion = document.getElementById("biz-caso-solucion");
+    const resultado = document.getElementById("biz-caso-resultado");
     const contacto = document.getElementById("biz-caso-contacto");
     const cerrar = modal.querySelector(".biz-caso-cerrar");
     let focoAnterior = null;
@@ -105,6 +106,7 @@ if (leadForm) {
         problema.textContent = tarjeta.dataset.problema || "Problema frecuente del sector.";
         impacto.textContent = tarjeta.dataset.impacto || "Impacto operativo o económico.";
         solucion.textContent = tarjeta.dataset.solucion || "Evaluar una solución práctica con BizzSoft.";
+        resultado.textContent = tarjeta.dataset.resultado || "Definir una mejora observable y revisar su avance con indicadores adecuados.";
         const texto = `Hola BizzSoft, quiero conversar sobre este problema: ${titulo.textContent}. ${problema.textContent}`;
         contacto.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
         modal.hidden = false;
