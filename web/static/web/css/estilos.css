@@ -712,30 +712,3 @@ footer p{color:var(--gris)!important}
 .biz-consultoria-metodo p{font-size:12px;line-height:1.55;color:#555;margin:0}
 @media(max-width:760px){.biz-consultoria-metodo{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 15px}}
 @media(max-width:460px){.biz-consultoria-metodo{grid-template-columns:1fr}}
-
-
-/* Ejemplos de consultoría: alternativas con y sin tecnología */
-.biz-alternativas{background:#fff;padding:76px 24px;color:#b90000}
-.biz-alternativas-inner{max-width:1160px;margin:0 auto}
-.biz-alternativas-intro{max-width:850px;margin:0 auto 34px;text-align:center}
-.biz-alternativas-intro .v19-kicker{color:#d00000;font-weight:800;letter-spacing:.08em;font-size:.78rem}
-.biz-alternativas-intro h2{color:#b90000;font-size:clamp(1.8rem,3vw,2.55rem);line-height:1.15;margin:12px 0}
-.biz-alternativas-intro>p:last-child{color:#6f2525;line-height:1.75;font-size:1.02rem}
-.biz-alternativas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.biz-alternativa-card{background:#fff;border:1px solid #f0caca;border-top:4px solid #d00000;border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(160,0,0,.055)}
-.biz-alternativa-tipo{display:inline-block;color:#c00000;font-size:.7rem;font-weight:800;letter-spacing:.07em;margin-bottom:10px}
-.biz-alternativa-card h3{color:#a90000;font-size:1.22rem;line-height:1.3;margin:0 0 10px}
-.biz-alternativa-problema{color:#6f3030;line-height:1.6;margin:0 0 18px}
-.biz-alternativa-opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.biz-alternativa-opciones>div{background:#fff8f8;border:1px solid #f4dada;border-radius:12px;padding:14px}
-.biz-alternativa-opciones strong{display:block;color:#b90000;font-size:.92rem;margin-bottom:7px}
-.biz-alternativa-opciones strong span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#d00000;color:#fff;margin-right:5px;font-size:.78rem}
-.biz-alternativa-opciones p{color:#633232;font-size:.88rem;line-height:1.58;margin:0}
-.biz-alternativa-cierre{border-top:1px solid #f1d8d8;padding-top:13px;margin:15px 0 0;color:#a00000;font-size:.88rem;line-height:1.55;font-weight:600}
-.biz-alternativa-publica{border-top-color:#a90000}
-.biz-alternativas-nota{margin:26px 0 0;padding:20px 22px;border:1px solid #efcaca;border-radius:14px;background:#fff7f7;color:#692828;line-height:1.65}
-.biz-alternativas-nota strong{color:#b90000}
-.biz-alternativas-cta{text-align:center;margin-top:25px}
-.biz-alternativas-cta .btn-principal-comercial{display:inline-flex;align-items:center;justify-content:center}
-@media(max-width:760px){.biz-alternativas{padding:54px 16px}.biz-alternativas-grid{grid-template-columns:1fr}.biz-alternativa-card{padding:19px}}
-@media(max-width:420px){.biz-alternativa-opciones{grid-template-columns:1fr}.biz-alternativas-intro>p:last-child{font-size:.94rem}}

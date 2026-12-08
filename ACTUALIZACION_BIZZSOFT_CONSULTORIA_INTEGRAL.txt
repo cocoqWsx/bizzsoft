@@ -1,0 +1,25 @@
+ACTUALIZACION BIZZSOFT - CONSULTORIA INTEGRAL
+
+OBJETIVO
+La página presenta a BizzSoft como una consultoría integral para negocios y entidades públicas. Su trabajo comienza con observar y diagnosticar cómo funciona cada organización, identificar problemas y oportunidades de mejora, analizar sus causas y proponer cambios viables.
+
+CAMBIOS REALIZADOS
+- Se reforzó el posicionamiento de BizzSoft como consultoría integral, no exclusivamente tecnológica.
+- Se explicó que las mejoras pueden ser de gestión, organización, comunicación, coordinación de equipos, controles y uso de recursos.
+- Se aclaró que la tecnología y la inteligencia artificial se incorporan cuando el diagnóstico demuestra que aportan valor.
+- Se añadió el enfoque de coordinación con especialistas colaboradores para proyectos que requieren desarrollo tecnológico especializado.
+- Se retiró la sección completa titulada "EJEMPLOS PRACTICOS - NEGOCIOS Y ENTIDADES PUBLICAS".
+- Se mantuvieron las secciones de servicios, sectores, capacidades, proyectos demostrativos, contacto y el diseño blanco y rojo.
+- Se mantuvo el logo actual sin modificaciones.
+- No se modificaron las vistas/backend, la integración de WhatsApp, las credenciales ni las variables de entorno.
+
+ACTUALIZAR EN GITHUB
+1. Descarga y extrae este ZIP en tu computadora.
+2. Abre tu repositorio: https://github.com/cocoqWsx/bizzsoft
+3. Sube los archivos y carpetas del proyecto conservando su estructura. Si GitHub pregunta si deseas reemplazar archivos, revisa que estés trabajando sobre la versión correcta.
+4. No subas archivos .env, tokens, contraseñas, claves privadas ni credenciales.
+5. Confirma los cambios con un commit. Si Render está conectado al repositorio y despliega desde la rama actualizada, iniciará el despliegue automáticamente.
+6. Revisa la página publicada y prueba los enlaces de contacto y el formulario.
+
+IMPORTANTE
+El ZIP es una copia del proyecto preparado para actualizar el repositorio. No realiza cambios automáticamente en GitHub ni en Render. No reemplaces variables de entorno ni secretos de Render para esta actualización visual y de contenido.
