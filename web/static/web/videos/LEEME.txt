@@ -1,0 +1,3 @@
+Agrega aquí tus videos MP4 con estos nombres, según el orden de las tarjetas de Proyectos:
+caso-01.mp4, caso-02.mp4, caso-03.mp4 ... caso-18.mp4
+El reproductor ya está configurado para buscarlos en esta carpeta.

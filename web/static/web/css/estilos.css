@@ -712,3 +712,13 @@ footer p{color:var(--gris)!important}
 .biz-consultoria-metodo p{font-size:12px;line-height:1.55;color:#555;margin:0}
 @media(max-width:760px){.biz-consultoria-metodo{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 15px}}
 @media(max-width:460px){.biz-consultoria-metodo{grid-template-columns:1fr}}
+
+
+/* Reproductor de videos de proyectos BizzSoft */
+.biz-video-modal[hidden]{display:none!important}
+.biz-video-modal{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(120,0,0,.82)}
+.biz-video-panel{position:relative;width:min(1000px,96vw);padding:16px;background:#fff;border:2px solid #d71920;border-radius:16px}
+.biz-video-panel video{display:block;width:100%;max-height:78vh;background:#160000;border-radius:9px}
+.biz-video-cerrar{position:absolute;right:8px;top:8px;z-index:2;width:38px;height:38px;border:1px solid #d71920;border-radius:50%;background:#fff;color:#d71920;font-size:26px;line-height:1;cursor:pointer}
+.biz-video-aviso{margin:12px 4px 2px;color:#9b1018;font-size:13px;line-height:1.5}
+@media(max-width:560px){.biz-video-modal{padding:10px}.biz-video-panel{padding:9px;border-radius:10px}.biz-video-panel video{max-height:70vh}}

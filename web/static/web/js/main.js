@@ -72,7 +72,7 @@ if (leadForm) {
 })();
 
 
-// BizzSoft: filtros y casos sectoriales en una ventana tipo video.
+// BizzSoft: filtros de proyectos y reproducción de videos.
 (() => {
     const filtros = document.querySelectorAll(".biz-proyectos-filtros button");
     const tarjetas = document.querySelectorAll(".biz-proyectos-card");
@@ -90,40 +90,41 @@ if (leadForm) {
         });
     });
 
-    const modal = document.getElementById("biz-caso-modal");
-    if (!modal) return;
-    const titulo = document.getElementById("biz-caso-titulo");
-    const problema = document.getElementById("biz-caso-problema");
-    const impacto = document.getElementById("biz-caso-impacto");
-    const solucion = document.getElementById("biz-caso-solucion");
-    const resultado = document.getElementById("biz-caso-resultado");
-    const contacto = document.getElementById("biz-caso-contacto");
-    const cerrar = modal.querySelector(".biz-caso-cerrar");
+    const modal = document.getElementById("biz-video-modal");
+    const player = document.getElementById("biz-video-player");
+    const aviso = document.getElementById("biz-video-aviso");
+    if (!modal || !player) return;
+    const cerrar = modal.querySelector(".biz-video-cerrar");
     let focoAnterior = null;
-    function abrir(tarjeta) {
-        focoAnterior = document.activeElement;
-        titulo.textContent = tarjeta.dataset.titulo || "Caso sectorial";
-        problema.textContent = tarjeta.dataset.problema || "Problema frecuente del sector.";
-        impacto.textContent = tarjeta.dataset.impacto || "Impacto operativo o económico.";
-        solucion.textContent = tarjeta.dataset.solucion || "Evaluar una solución práctica con BizzSoft.";
-        resultado.textContent = tarjeta.dataset.resultado || "Definir una mejora observable y revisar su avance con indicadores adecuados.";
-        const texto = `Hola BizzSoft, quiero conversar sobre este problema: ${titulo.textContent}. ${problema.textContent}`;
-        contacto.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
-        modal.hidden = false;
-        document.body.style.overflow = "hidden";
-        cerrar.focus();
-    }
-    function cerrarModal() {
+
+    function cerrarVideo() {
+        player.pause();
+        player.removeAttribute("src");
+        player.load();
         modal.hidden = true;
         document.body.style.overflow = "";
+        aviso.hidden = true;
         if (focoAnterior && focoAnterior.focus) focoAnterior.focus();
     }
-    tarjetas.forEach((tarjeta) => {
-        const play = tarjeta.querySelector(".biz-proyectos-video");
-        if (play) play.addEventListener("click", () => abrir(tarjeta));
+
+    tarjetas.forEach((tarjeta, indice) => {
+        const boton = tarjeta.querySelector(".biz-proyectos-video");
+        if (!boton) return;
+        boton.addEventListener("click", () => {
+            focoAnterior = document.activeElement;
+            const numero = String(indice + 1).padStart(2, "0");
+            const ruta = `/static/web/videos/caso-${numero}.mp4`;
+            aviso.hidden = true;
+            player.src = ruta;
+            modal.hidden = false;
+            document.body.style.overflow = "hidden";
+            player.play().catch(() => {});
+            cerrar.focus();
+        });
     });
-    cerrar.addEventListener("click", cerrarModal);
-    modal.addEventListener("click", (e) => { if (e.target === modal) cerrarModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) cerrarModal(); });
-    contacto.addEventListener("click", cerrarModal);
+
+    player.addEventListener("error", () => { aviso.hidden = false; });
+    cerrar.addEventListener("click", cerrarVideo);
+    modal.addEventListener("click", (e) => { if (e.target === modal) cerrarVideo(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) cerrarVideo(); });
 })();
