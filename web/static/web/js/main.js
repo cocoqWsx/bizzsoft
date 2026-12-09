@@ -72,7 +72,7 @@ if (leadForm) {
 })();
 
 
-// BizzSoft: filtros de proyectos y reproducción de videos.
+// BizzSoft: filtros de miniaturas estáticas de proyectos.
 (() => {
     const filtros = document.querySelectorAll(".biz-proyectos-filtros button");
     const tarjetas = document.querySelectorAll(".biz-proyectos-card");
@@ -89,42 +89,4 @@ if (leadForm) {
             });
         });
     });
-
-    const modal = document.getElementById("biz-video-modal");
-    const player = document.getElementById("biz-video-player");
-    const aviso = document.getElementById("biz-video-aviso");
-    if (!modal || !player) return;
-    const cerrar = modal.querySelector(".biz-video-cerrar");
-    let focoAnterior = null;
-
-    function cerrarVideo() {
-        player.pause();
-        player.removeAttribute("src");
-        player.load();
-        modal.hidden = true;
-        document.body.style.overflow = "";
-        aviso.hidden = true;
-        if (focoAnterior && focoAnterior.focus) focoAnterior.focus();
-    }
-
-    tarjetas.forEach((tarjeta, indice) => {
-        const boton = tarjeta.querySelector(".biz-proyectos-video");
-        if (!boton) return;
-        boton.addEventListener("click", () => {
-            focoAnterior = document.activeElement;
-            const numero = String(indice + 1).padStart(2, "0");
-            const ruta = `/static/web/videos/caso-${numero}.mp4`;
-            aviso.hidden = true;
-            player.src = ruta;
-            modal.hidden = false;
-            document.body.style.overflow = "hidden";
-            player.play().catch(() => {});
-            cerrar.focus();
-        });
-    });
-
-    player.addEventListener("error", () => { aviso.hidden = false; });
-    cerrar.addEventListener("click", cerrarVideo);
-    modal.addEventListener("click", (e) => { if (e.target === modal) cerrarVideo(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) cerrarVideo(); });
 })();

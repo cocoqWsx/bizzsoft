@@ -1,0 +1,10 @@
+BIZSSOFT - ULTIMA ACTUALIZACION
+
+- Las tarjetas de proyectos muestran únicamente miniaturas estáticas con apariencia de video.
+- Las miniaturas no reproducen ni abren un reproductor al pasar el cursor o hacer clic.
+- Se retiró el reproductor vacío y su lógica JavaScript.
+- Se eliminó el bloque de etapas: diagnóstico, análisis, propuesta, implementación y medición.
+- Se retiraron de los textos públicos las referencias a coordinar con especialistas o colaboradores.
+- Se conservaron las categorías/filtros de proyectos, el diseño blanco y rojo, el logo y la integración existente de WhatsApp.
+
+Las miniaturas son imágenes, no archivos de video. Si más adelante se desean videos reales, habrá que incorporarlos expresamente.
