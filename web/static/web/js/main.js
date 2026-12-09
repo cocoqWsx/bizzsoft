@@ -141,7 +141,7 @@ if (leadForm) {
             } else {
                 clearInterval(temporizador);
             }
-        }, 4000);
+        }, 10000);
     }
 
     function abrirPresentacion(tarjeta) {
