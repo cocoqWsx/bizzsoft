@@ -49,152 +49,177 @@
 
 
 
+
 <section class="biz-proyectos-section" id="proyectos" aria-labelledby="proyectos-titulo">
+
     <div class="biz-proyectos-intro">
         <p class="v19-kicker">PROBLEMAS REALES · SOLUCIONES BIZSOFT</p>
         <h2 id="proyectos-titulo">Problemas reales. Soluciones que tienen sentido.</h2>
-        <p>Explora ejemplos visuales de situaciones y soluciones en distintos sectores.</p>
+        <p>Identificamos dificultades que enfrentan los negocios y entidades públicas y proponemos soluciones de gestión, tecnología o ambas, según cada necesidad.</p>
     </div>
 
     <div class="biz-proyectos-filtros" role="group" aria-label="Filtrar casos por categoría">
         <button type="button" class="filtro-activo" data-filtro="todos" aria-pressed="true">Todas</button>
         <button type="button" data-filtro="tecnologia" aria-pressed="false">Tecnología</button>
-        <button type="button" data-filtro="consultoria" aria-pressed="false">Consultoría</button>
+        <button type="button" data-filtro="consultoria" aria-pressed="false">Gestión</button>
         <button type="button" data-filtro="publicas" aria-pressed="false">Entidades Públicas</button>
-        <button type="button" data-filtro="combinados" aria-pressed="false">Combinados</button>
+        <button type="button" data-filtro="combinados" aria-pressed="false">Combinadas</button>
     </div>
 
     <div class="biz-proyectos-grid">
-        <article class="biz-proyectos-card" data-categoria="combinados">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-comercio.svg' %}" alt="Ilustración de inventario desordenado en un comercio" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · COMERCIO</span>
-            </div>
-        </article>
 
         <article class="biz-proyectos-card" data-categoria="combinados">
             <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Equipo de ingeniería revisando una obra" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · CONSTRUCCIÓN</span>
-            </div>
-        </article>
-
-        <article class="biz-proyectos-card" data-categoria="tecnologia">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-industria.svg' %}" alt="Ilustración de una máquina detenida y mantenimiento pendiente" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · INDUSTRIA</span>
-            </div>
-        </article>
-
-        <article class="biz-proyectos-card" data-categoria="tecnologia">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/proyecto-taller-foto.jpg' %}" alt="Técnico atendiendo un vehículo en taller" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · SERVICIOS</span>
-            </div>
-        </article>
-
-        <article class="biz-proyectos-card" data-categoria="tecnologia">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-logistica.svg' %}" alt="Ilustración de rutas y entregas logísticas atrasadas" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · LOGÍSTICA</span>
-            </div>
-        </article>
-
-        <article class="biz-proyectos-card" data-categoria="publicas">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-publico.svg' %}" alt="Ilustración de trámite público pendiente" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · ENTIDAD PÚBLICA</span>
-            </div>
-        </article>
-
-        <article class="biz-proyectos-card" data-categoria="publicas">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-publico.svg' %}" alt="Ilustración de atención de solicitudes ciudadanas" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · MUNICIPALIDAD</span>
-            </div>
-        </article>
-
-        <article class="biz-proyectos-card" data-categoria="publicas">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-industria.svg' %}" alt="Ilustración de mantenimiento de equipos" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · GESTIÓN PÚBLICA</span>
-            </div>
-        </article>
-
-        <article class="biz-proyectos-card" data-categoria="publicas">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Seguimiento de obra y revisión de avances" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · OBRAS PÚBLICAS</span>
-            </div>
-        </article>
-
-        <article class="biz-proyectos-card" data-categoria="publicas">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Ilustración de documentos organizados" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · GESTIÓN DOCUMENTAL</span>
-            </div>
-        </article>
-
-        <article class="biz-proyectos-card" data-categoria="publicas">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-publico.svg' %}" alt="Ilustración de revisión de documentación pública" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · ABASTECIMIENTO PÚBLICO</span>
-            </div>
-        </article>
-
-        <article class="biz-proyectos-card" data-categoria="tecnologia">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/proyecto-ciberseguridad-foto.jpg' %}" alt="Revisión de seguridad digital" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · CIBERSEGURIDAD</span>
+                <img src="{% static 'web/img/problema-comercio.svg' %}" alt="Comercio con diferencias de inventario y pérdidas de productos" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">COMERCIO · INVENTARIO Y PÉRDIDAS</span>
             </div>
         </article>
 
         <article class="biz-proyectos-card" data-categoria="consultoria">
             <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/proyecto-finanzas-foto.jpg' %}" alt="Análisis financiero de un negocio" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">CASO REALISTA · CONSULTORÍA</span>
+                <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Obra con dificultades de coordinación y planificación" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">CONSTRUCCIÓN · DEMORAS EN OBRAS</span>
             </div>
         </article>
 
         <article class="biz-proyectos-card" data-categoria="combinados">
             <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-restaurante.svg' %}" alt="Ilustración de un restaurante con control de insumos" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">EJEMPLO · RESTAURANTE</span>
+                <img src="{% static 'web/img/problema-industria.svg' %}" alt="Industria con interrupciones de producción y mantenimiento" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">INDUSTRIA · PARADAS DE PRODUCCIÓN</span>
             </div>
         </article>
 
         <article class="biz-proyectos-card" data-categoria="consultoria">
             <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-salon.svg' %}" alt="Ilustración de agenda de citas en un salón" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">EJEMPLO · SERVICIOS</span>
+                <img src="{% static 'web/img/proyecto-taller-foto.jpg' %}" alt="Taller con dificultades para organizar órdenes de servicio" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">TALLER · DESORDEN EN SERVICIOS</span>
+            </div>
+        </article>
+
+        <article class="biz-proyectos-card" data-categoria="combinados">
+            <div class="biz-proyectos-video">
+                <img src="{% static 'web/img/problema-logistica.svg' %}" alt="Empresa de transporte con retrasos en entregas" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">TRANSPORTE · RETRASOS Y RUTAS</span>
+            </div>
+        </article>
+
+        <article class="biz-proyectos-card" data-categoria="publicas">
+            <div class="biz-proyectos-video">
+                <img src="{% static 'web/img/problema-publico.svg' %}" alt="Entidad pública con acumulación de trámites" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">ENTIDAD PÚBLICA · TRÁMITES ATRASADOS</span>
+            </div>
+        </article>
+
+        <article class="biz-proyectos-card" data-categoria="publicas">
+            <div class="biz-proyectos-video">
+                <img src="{% static 'web/img/problema-publico.svg' %}" alt="Municipalidad con dificultades de seguimiento de solicitudes ciudadanas" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">MUNICIPALIDAD · ATENCIÓN CIUDADANA</span>
+            </div>
+        </article>
+
+        <article class="biz-proyectos-card" data-categoria="publicas">
+            <div class="biz-proyectos-video">
+                <img src="{% static 'web/img/problema-industria.svg' %}" alt="Entidad pública con dificultades de control de mantenimiento" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">GESTIÓN PÚBLICA · CONTROL DE ACTIVOS</span>
+            </div>
+        </article>
+
+        <article class="biz-proyectos-card" data-categoria="publicas">
+            <div class="biz-proyectos-video">
+                <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Obra pública con dificultades de seguimiento de avances" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">OBRAS PÚBLICAS · SEGUIMIENTO</span>
+            </div>
+        </article>
+
+        <article class="biz-proyectos-card" data-categoria="publicas">
+            <div class="biz-proyectos-video">
+                <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Documentación institucional desorganizada" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">ENTIDADES · GESTIÓN DOCUMENTAL</span>
+            </div>
+        </article>
+
+        <article class="biz-proyectos-card" data-categoria="combinados">
+            <div class="biz-proyectos-video">
+                <img src="{% static 'web/img/problema-publico.svg' %}" alt="Dificultades de seguimiento de compras y abastecimiento público" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">ABASTECIMIENTO · CONTROL DE COMPRAS</span>
             </div>
         </article>
 
         <article class="biz-proyectos-card" data-categoria="tecnologia">
             <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-tienda-online.svg' %}" alt="Ilustración de pedidos de una tienda en línea" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">EJEMPLO · COMERCIO DIGITAL</span>
+                <img src="{% static 'web/img/proyecto-ciberseguridad-foto.jpg' %}" alt="Empresa expuesta a riesgos de seguridad digital" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">CIBERSEGURIDAD · FRAUDES DIGITALES</span>
             </div>
         </article>
 
         <article class="biz-proyectos-card" data-categoria="consultoria">
             <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Ilustración de gestión de documentos y fechas de clientes" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">EJEMPLO · SERVICIOS PROFESIONALES</span>
+                <img src="{% static 'web/img/proyecto-finanzas-foto.jpg' %}" alt="Negocio con dificultades para controlar sus finanzas" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">FINANZAS · FALTA DE CONTROL</span>
             </div>
         </article>
 
         <article class="biz-proyectos-card" data-categoria="combinados">
             <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-pequeno-negocio.svg' %}" alt="Ilustración de caja y registro financiero de pequeño negocio" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span><span class="biz-video-label">EJEMPLO · PEQUEÑO NEGOCIO</span>
+                <img src="{% static 'web/img/caso-restaurante.svg' %}" alt="Restaurante con desperdicio de insumos y problemas de inventario" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">RESTAURANTE · DESPERDICIO DE INSUMOS</span>
+            </div>
+        </article>
+
+        <article class="biz-proyectos-card" data-categoria="consultoria">
+            <div class="biz-proyectos-video">
+                <img src="{% static 'web/img/caso-salon.svg' %}" alt="Negocio de servicios con problemas de organización de citas" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">SERVICIOS · CITAS Y ORGANIZACIÓN</span>
+            </div>
+        </article>
+
+        <article class="biz-proyectos-card" data-categoria="tecnologia">
+            <div class="biz-proyectos-video">
+                <img src="{% static 'web/img/caso-tienda-online.svg' %}" alt="Tienda digital con dificultades para gestionar pedidos" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">COMERCIO DIGITAL · PEDIDOS</span>
+            </div>
+        </article>
+
+        <article class="biz-proyectos-card" data-categoria="consultoria">
+            <div class="biz-proyectos-video">
+                <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Profesionales con dificultades para organizar expedientes y fechas" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">SERVICIOS PROFESIONALES · SEGUIMIENTO</span>
+            </div>
+        </article>
+
+        <article class="biz-proyectos-card" data-categoria="combinados">
+            <div class="biz-proyectos-video">
+                <img src="{% static 'web/img/caso-pequeno-negocio.svg' %}" alt="Pequeño negocio con dificultades de control de caja" loading="lazy">
+                <span class="biz-video-play" aria-hidden="true">▶</span>
+                <span class="biz-video-label">PEQUEÑOS NEGOCIOS · CONTROL DE CAJA</span>
             </div>
         </article>
 
     </div>
 
-    <div class="biz-proyectos-mas"><a href="#contacto">Cuéntanos qué problema quieres resolver</a></div>
+    <div class="biz-proyectos-mas">
+        <a href="#contacto">Cuéntanos qué problema quieres resolver</a>
+    </div>
+
 </section>
+
 
 <section class="v19-capabilities" id="servicios">
   <div class="v19-capabilities-inner">
