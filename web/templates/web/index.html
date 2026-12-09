@@ -66,153 +66,299 @@
         <button type="button" data-filtro="combinados" aria-pressed="false">Combinadas</button>
     </div>
 
-    <div class="biz-proyectos-grid">
+<div class="biz-proyectos-grid">
 
-        <article class="biz-proyectos-card" data-categoria="combinados">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-comercio.svg' %}" alt="Comercio con diferencias de inventario y pérdidas de productos" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">COMERCIO · INVENTARIO Y PÉRDIDAS</span>
-            </div>
-        </article>
+    <!-- 1. COMERCIO -->
+    <article class="biz-proyectos-card" data-categoria="combinados">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/problema-comercio.svg' %}" alt="Control de inventario en un comercio" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">COMERCIO · INVENTARIO Y PÉRDIDAS</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Control de inventario</h3>
+            <p><strong>Problema:</strong> productos sin registrar, diferencias de stock y compras innecesarias.</p>
+            <p><strong>Solución:</strong> reorganizar el inventario e implementar un registro digital de entradas y salidas.</p>
+            <p><strong>Resultado esperado:</strong> mayor control de existencias y reducción de pérdidas.</p>
+            <span>Gestión + Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="consultoria">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Obra con dificultades de coordinación y planificación" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">CONSTRUCCIÓN · DEMORAS EN OBRAS</span>
-            </div>
-        </article>
+    <!-- 2. CONSTRUCCIÓN -->
+    <article class="biz-proyectos-card" data-categoria="consultoria">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Planificación de obras" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">CONSTRUCCIÓN · DEMORAS EN OBRAS</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Organización de obras</h3>
+            <p><strong>Problema:</strong> retrasos por falta de coordinación, planificación y asignación de responsabilidades.</p>
+            <p><strong>Solución:</strong> reorganizar actividades, responsables, prioridades y cronogramas de trabajo.</p>
+            <p><strong>Resultado esperado:</strong> mejor coordinación y seguimiento de los avances.</p>
+            <span>Gestión</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="combinados">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-industria.svg' %}" alt="Industria con interrupciones de producción y mantenimiento" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">INDUSTRIA · PARADAS DE PRODUCCIÓN</span>
-            </div>
-        </article>
+    <!-- 3. INDUSTRIA -->
+    <article class="biz-proyectos-card" data-categoria="combinados">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/problema-industria.svg' %}" alt="Problemas de producción industrial" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">INDUSTRIA · PARADAS DE PRODUCCIÓN</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Continuidad de producción</h3>
+            <p><strong>Problema:</strong> interrupciones frecuentes por mantenimiento tardío y falta de control de equipos.</p>
+            <p><strong>Solución:</strong> establecer mantenimiento preventivo, responsables y registros digitales de incidencias.</p>
+            <p><strong>Resultado esperado:</strong> mejor seguimiento de equipos y menos interrupciones evitables.</p>
+            <span>Gestión + Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="consultoria">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/proyecto-taller-foto.jpg' %}" alt="Taller con dificultades para organizar órdenes de servicio" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">TALLER · DESORDEN EN SERVICIOS</span>
-            </div>
-        </article>
+    <!-- 4. TALLER -->
+    <article class="biz-proyectos-card" data-categoria="consultoria">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/proyecto-taller-foto.jpg' %}" alt="Organización de trabajos en un taller" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">TALLER · DESORDEN EN SERVICIOS</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Organización de servicios</h3>
+            <p><strong>Problema:</strong> trabajos olvidados, entregas tardías y falta de seguimiento de clientes.</p>
+            <p><strong>Solución:</strong> organizar órdenes de servicio, responsables, prioridades y fechas de entrega.</p>
+            <p><strong>Resultado esperado:</strong> mejor coordinación y cumplimiento de los trabajos.</p>
+            <span>Gestión</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="combinados">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-logistica.svg' %}" alt="Empresa de transporte con retrasos en entregas" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">TRANSPORTE · RETRASOS Y RUTAS</span>
-            </div>
-        </article>
+    <!-- 5. TRANSPORTE -->
+    <article class="biz-proyectos-card" data-categoria="combinados">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/problema-logistica.svg' %}" alt="Gestión de transporte y logística" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">TRANSPORTE · RETRASOS Y RUTAS</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Control de transporte</h3>
+            <p><strong>Problema:</strong> entregas retrasadas, recorridos poco eficientes y falta de control de unidades.</p>
+            <p><strong>Solución:</strong> reorganizar rutas y horarios e implementar seguimiento digital de entregas y vehículos.</p>
+            <p><strong>Resultado esperado:</strong> mayor control de recorridos y cumplimiento de entregas.</p>
+            <span>Gestión + Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="publicas">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-publico.svg' %}" alt="Entidad pública con acumulación de trámites" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">ENTIDAD PÚBLICA · TRÁMITES ATRASADOS</span>
-            </div>
-        </article>
+    <!-- 6. ENTIDAD PÚBLICA -->
+    <article class="biz-proyectos-card" data-categoria="publicas">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/problema-publico.svg' %}" alt="Trámites acumulados en una entidad pública" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">ENTIDAD PÚBLICA · TRÁMITES ATRASADOS</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Gestión de trámites</h3>
+            <p><strong>Problema:</strong> expedientes acumulados y falta de claridad sobre quién debe atender cada solicitud.</p>
+            <p><strong>Solución:</strong> reorganizar la distribución de tareas y establecer un sistema de seguimiento de expedientes.</p>
+            <p><strong>Resultado esperado:</strong> mayor trazabilidad y mejor control de los tiempos de atención.</p>
+            <span>Gestión + Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="publicas">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-publico.svg' %}" alt="Municipalidad con dificultades de seguimiento de solicitudes ciudadanas" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">MUNICIPALIDAD · ATENCIÓN CIUDADANA</span>
-            </div>
-        </article>
+    <!-- 7. MUNICIPALIDAD -->
+    <article class="biz-proyectos-card" data-categoria="publicas">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/problema-publico.svg' %}" alt="Atención de solicitudes ciudadanas" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">MUNICIPALIDAD · ATENCIÓN CIUDADANA</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Atención al ciudadano</h3>
+            <p><strong>Problema:</strong> ciudadanos que no reciben información sobre el estado de sus solicitudes.</p>
+            <p><strong>Solución:</strong> definir responsables y etapas de atención, junto con un canal digital de consulta.</p>
+            <p><strong>Resultado esperado:</strong> mejor información y seguimiento de las solicitudes ciudadanas.</p>
+            <span>Gestión + Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="publicas">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-industria.svg' %}" alt="Entidad pública con dificultades de control de mantenimiento" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">GESTIÓN PÚBLICA · CONTROL DE ACTIVOS</span>
-            </div>
-        </article>
+    <!-- 8. ACTIVOS PÚBLICOS -->
+    <article class="biz-proyectos-card" data-categoria="publicas">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/problema-industria.svg' %}" alt="Control de bienes y activos públicos" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">GESTIÓN PÚBLICA · CONTROL DE ACTIVOS</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Control de bienes públicos</h3>
+            <p><strong>Problema:</strong> información desactualizada sobre ubicación, estado y responsables de los bienes.</p>
+            <p><strong>Solución:</strong> ordenar el inventario y establecer un registro digital de asignaciones y movimientos.</p>
+            <p><strong>Resultado esperado:</strong> información más organizada y mayor control de los recursos.</p>
+            <span>Gestión + Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="publicas">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Obra pública con dificultades de seguimiento de avances" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">OBRAS PÚBLICAS · SEGUIMIENTO</span>
-            </div>
-        </article>
+    <!-- 9. OBRAS PÚBLICAS -->
+    <article class="biz-proyectos-card" data-categoria="publicas">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Seguimiento de obras públicas" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">OBRAS PÚBLICAS · SEGUIMIENTO</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Seguimiento de obras</h3>
+            <p><strong>Problema:</strong> dificultades para conocer avances, retrasos y actividades pendientes.</p>
+            <p><strong>Solución:</strong> establecer indicadores de avance, reportes periódicos y responsables de seguimiento.</p>
+            <p><strong>Resultado esperado:</strong> información más clara para supervisar y tomar decisiones.</p>
+            <span>Gestión</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="publicas">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Documentación institucional desorganizada" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">ENTIDADES · GESTIÓN DOCUMENTAL</span>
-            </div>
-        </article>
+    <!-- 10. GESTIÓN DOCUMENTAL -->
+    <article class="biz-proyectos-card" data-categoria="publicas">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Gestión documental institucional" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">ENTIDADES · GESTIÓN DOCUMENTAL</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Organización documental</h3>
+            <p><strong>Problema:</strong> documentos dispersos, duplicados y difíciles de localizar.</p>
+            <p><strong>Solución:</strong> definir criterios de clasificación, responsables y un repositorio digital organizado.</p>
+            <p><strong>Resultado esperado:</strong> acceso más ordenado y rápido a la información institucional.</p>
+            <span>Gestión + Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="combinados">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/problema-publico.svg' %}" alt="Dificultades de seguimiento de compras y abastecimiento público" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">ABASTECIMIENTO · CONTROL DE COMPRAS</span>
-            </div>
-        </article>
+    <!-- 11. ABASTECIMIENTO -->
+    <article class="biz-proyectos-card" data-categoria="combinados">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/problema-publico.svg' %}" alt="Control de compras y abastecimiento" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">ABASTECIMIENTO · CONTROL DE COMPRAS</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Control de abastecimiento</h3>
+            <p><strong>Problema:</strong> requerimientos desordenados, compras urgentes y falta de seguimiento.</p>
+            <p><strong>Solución:</strong> organizar necesidades, responsables, fechas y registros de compras.</p>
+            <p><strong>Resultado esperado:</strong> mejor planificación y trazabilidad del abastecimiento.</p>
+            <span>Gestión + Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="tecnologia">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/proyecto-ciberseguridad-foto.jpg' %}" alt="Empresa expuesta a riesgos de seguridad digital" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">CIBERSEGURIDAD · FRAUDES DIGITALES</span>
-            </div>
-        </article>
+    <!-- 12. CIBERSEGURIDAD -->
+    <article class="biz-proyectos-card" data-categoria="tecnologia">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/proyecto-ciberseguridad-foto.jpg' %}" alt="Protección digital de una empresa" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">CIBERSEGURIDAD · FRAUDES DIGITALES</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Protección contra fraudes digitales</h3>
+            <p><strong>Problema:</strong> cuentas vulnerables, mensajes fraudulentos y riesgos de suplantación.</p>
+            <p><strong>Solución:</strong> implementar controles de acceso, autenticación y mecanismos de detección de amenazas.</p>
+            <p><strong>Resultado esperado:</strong> mayor protección de cuentas e información.</p>
+            <span>Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="consultoria">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/proyecto-finanzas-foto.jpg' %}" alt="Negocio con dificultades para controlar sus finanzas" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">FINANZAS · FALTA DE CONTROL</span>
-            </div>
-        </article>
+    <!-- 13. FINANZAS -->
+    <article class="biz-proyectos-card" data-categoria="consultoria">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/proyecto-finanzas-foto.jpg' %}" alt="Organización financiera de un negocio" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">FINANZAS · FALTA DE CONTROL</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Organización financiera</h3>
+            <p><strong>Problema:</strong> desconocimiento de gastos, ingresos y rentabilidad del negocio.</p>
+            <p><strong>Solución:</strong> ordenar registros, clasificar gastos y establecer controles periódicos de caja.</p>
+            <p><strong>Resultado esperado:</strong> mayor claridad sobre la situación financiera para tomar decisiones.</p>
+            <span>Gestión</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="combinados">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-restaurante.svg' %}" alt="Restaurante con desperdicio de insumos y problemas de inventario" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">RESTAURANTE · DESPERDICIO DE INSUMOS</span>
-            </div>
-        </article>
+    <!-- 14. RESTAURANTE -->
+    <article class="biz-proyectos-card" data-categoria="combinados">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/caso-restaurante.svg' %}" alt="Control de insumos en restaurante" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">RESTAURANTE · DESPERDICIO DE INSUMOS</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Control de insumos</h3>
+            <p><strong>Problema:</strong> desperdicio de alimentos, compras excesivas y falta de control de existencias.</p>
+            <p><strong>Solución:</strong> organizar recetas, cantidades, inventario y registros de consumo.</p>
+            <p><strong>Resultado esperado:</strong> mejor aprovechamiento de insumos y control de costos.</p>
+            <span>Gestión + Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="consultoria">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-salon.svg' %}" alt="Negocio de servicios con problemas de organización de citas" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">SERVICIOS · CITAS Y ORGANIZACIÓN</span>
-            </div>
-        </article>
+    <!-- 15. SERVICIOS -->
+    <article class="biz-proyectos-card" data-categoria="consultoria">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/caso-salon.svg' %}" alt="Organización de citas en un negocio de servicios" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">SERVICIOS · CITAS Y ORGANIZACIÓN</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Organización de citas</h3>
+            <p><strong>Problema:</strong> citas duplicadas, olvidos y horarios mal distribuidos.</p>
+            <p><strong>Solución:</strong> establecer una agenda organizada, reglas de atención y recordatorios digitales.</p>
+            <p><strong>Resultado esperado:</strong> mejor organización del tiempo y atención al cliente.</p>
+            <span>Gestión + Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="tecnologia">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-tienda-online.svg' %}" alt="Tienda digital con dificultades para gestionar pedidos" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">COMERCIO DIGITAL · PEDIDOS</span>
-            </div>
-        </article>
+    <!-- 16. TIENDA DIGITAL -->
+    <article class="biz-proyectos-card" data-categoria="tecnologia">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/caso-tienda-online.svg' %}" alt="Gestión digital de pedidos de una tienda" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">COMERCIO DIGITAL · PEDIDOS</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Gestión de pedidos digitales</h3>
+            <p><strong>Problema:</strong> pedidos recibidos por distintos canales que se pierden o no se atienden a tiempo.</p>
+            <p><strong>Solución:</strong> implementar un sistema centralizado de pedidos y seguimiento de estados.</p>
+            <p><strong>Resultado esperado:</strong> mayor control de pedidos y atención más organizada.</p>
+            <span>Tecnología</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="consultoria">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Profesionales con dificultades para organizar expedientes y fechas" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">SERVICIOS PROFESIONALES · SEGUIMIENTO</span>
-            </div>
-        </article>
+    <!-- 17. SERVICIOS PROFESIONALES -->
+    <article class="biz-proyectos-card" data-categoria="consultoria">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Seguimiento de clientes y expedientes profesionales" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">SERVICIOS PROFESIONALES · SEGUIMIENTO</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Seguimiento de clientes</h3>
+            <p><strong>Problema:</strong> falta de control de compromisos, documentos y fechas de atención.</p>
+            <p><strong>Solución:</strong> definir etapas de atención, responsables y un registro centralizado de cada cliente.</p>
+            <p><strong>Resultado esperado:</strong> seguimiento más ordenado y mejor continuidad del servicio.</p>
+            <span>Gestión</span>
+        </div>
+    </article>
 
-        <article class="biz-proyectos-card" data-categoria="combinados">
-            <div class="biz-proyectos-video">
-                <img src="{% static 'web/img/caso-pequeno-negocio.svg' %}" alt="Pequeño negocio con dificultades de control de caja" loading="lazy">
-                <span class="biz-video-play" aria-hidden="true">▶</span>
-                <span class="biz-video-label">PEQUEÑOS NEGOCIOS · CONTROL DE CAJA</span>
-            </div>
-        </article>
+    <!-- 18. PEQUEÑOS NEGOCIOS -->
+    <article class="biz-proyectos-card" data-categoria="combinados">
+        <div class="biz-proyectos-video">
+            <img src="{% static 'web/img/caso-pequeno-negocio.svg' %}" alt="Control de caja en pequeño negocio" loading="lazy">
+            <span class="biz-video-play" aria-hidden="true">▶</span>
+            <span class="biz-video-label">PEQUEÑOS NEGOCIOS · CONTROL DE CAJA</span>
+        </div>
+        <div class="biz-caso-detalle">
+            <h3>Control diario del negocio</h3>
+            <p><strong>Problema:</strong> ingresos y gastos sin registrar y desconocimiento del dinero disponible.</p>
+            <p><strong>Solución:</strong> establecer un control diario de caja, separar gastos y registrar movimientos.</p>
+            <p><strong>Resultado esperado:</strong> mayor claridad sobre el dinero y las operaciones del negocio.</p>
+            <span>Gestión + Tecnología</span>
+        </div>
+    </article>
 
-    </div>
+</div>
+
+    
 
     <div class="biz-proyectos-mas">
         <a href="#contacto">Cuéntanos qué problema quieres resolver</a>
