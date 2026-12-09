@@ -90,3 +90,157 @@ if (leadForm) {
         });
     });
 })();
+/* ======================================
+   BIZSSOFT - PRESENTACIÓN AUTOMÁTICA
+   DE CASOS
+   ====================================== */
+
+(() => {
+    const modal = document.getElementById("bizVideoModal");
+
+    if (!modal) return;
+
+    const imagen = document.getElementById("bizVideoImagen");
+    const titulo = document.getElementById("bizVideoTitulo");
+    const etapa = document.getElementById("bizVideoEtapa");
+    const texto = document.getElementById("bizVideoTexto");
+    const paso = document.getElementById("bizVideoPaso");
+    const barra = document.getElementById("bizVideoBarra");
+
+    const cerrar = document.getElementById("bizVideoCerrar");
+    const anterior = document.getElementById("bizVideoAnterior");
+    const siguiente = document.getElementById("bizVideoSiguiente");
+
+    const nombresEtapas = [
+        "El problema",
+        "La solución",
+        "Resultado esperado"
+    ];
+
+    let escenas = [];
+    let indice = 0;
+    let temporizador = null;
+
+    function mostrarEscena() {
+        etapa.textContent = nombresEtapas[indice];
+        texto.textContent = escenas[indice];
+
+        paso.textContent = `0${indice + 1} / 03`;
+
+        barra.style.width =
+            `${((indice + 1) / 3) * 100}%`;
+    }
+
+    function iniciarTemporizador() {
+        clearInterval(temporizador);
+
+        temporizador = setInterval(() => {
+            if (indice < 2) {
+                indice++;
+                mostrarEscena();
+            } else {
+                clearInterval(temporizador);
+            }
+        }, 4000);
+    }
+
+    function abrirPresentacion(tarjeta) {
+        const foto = tarjeta.querySelector(
+            ".biz-proyectos-video img"
+        );
+
+        const nombre = tarjeta.querySelector(
+            ".biz-caso-detalle h3"
+        );
+
+        const parrafos = tarjeta.querySelectorAll(
+            ".biz-caso-detalle p"
+        );
+
+        if (!foto || !nombre || parrafos.length < 3) {
+            console.error(
+                "No se encontraron los datos del caso BizzSoft."
+            );
+            return;
+        }
+
+        imagen.src = foto.src;
+        imagen.alt = foto.alt;
+
+        titulo.textContent = nombre.textContent;
+
+        escenas = Array.from(parrafos)
+            .slice(0, 3)
+            .map(parrafo => {
+                return parrafo.textContent
+                    .replace(
+                        /^(Problema|Solución|Resultado esperado):\s*/i,
+                        ""
+                    )
+                    .trim();
+            });
+
+        indice = 0;
+
+        mostrarEscena();
+
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+
+        iniciarTemporizador();
+    }
+
+    function cerrarPresentacion() {
+        clearInterval(temporizador);
+
+        modal.hidden = true;
+
+        imagen.src = "";
+
+        document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".biz-video-play")
+        .forEach(boton => {
+            boton.addEventListener("click", () => {
+                const tarjeta = boton.closest(
+                    ".biz-proyectos-card"
+                );
+
+                if (tarjeta) {
+                    abrirPresentacion(tarjeta);
+                }
+            });
+        });
+
+    anterior.addEventListener("click", () => {
+        indice = Math.max(0, indice - 1);
+
+        mostrarEscena();
+        iniciarTemporizador();
+    });
+
+    siguiente.addEventListener("click", () => {
+        indice = Math.min(2, indice + 1);
+
+        mostrarEscena();
+        iniciarTemporizador();
+    });
+
+    cerrar.addEventListener("click", cerrarPresentacion);
+
+    modal.addEventListener("click", evento => {
+        if (evento.target === modal) {
+            cerrarPresentacion();
+        }
+    });
+
+    document.addEventListener("keydown", evento => {
+        if (
+            evento.key === "Escape" &&
+            !modal.hidden
+        ) {
+            cerrarPresentacion();
+        }
+    });
+})();
