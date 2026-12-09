@@ -682,5 +682,178 @@ footer p{color:var(--gris)!important}
     line-height: 1.75;
 }
 
+/* ======================================
+   BIZSSOFT - PRESENTACIÓN DE CASOS
+   ====================================== */
 
+.biz-video-modal[hidden] {
+    display: none !important;
+}
+
+.biz-video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(35, 0, 0, .88);
+}
+
+.biz-video-panel {
+    position: relative;
+    width: min(850px, 100%);
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.biz-video-cerrar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    color: #c90000;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.biz-video-escena {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #300000;
+    overflow: hidden;
+}
+
+.biz-video-escena img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.biz-video-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 35px;
+    color: #fff;
+    background: linear-gradient(
+        transparent 5%,
+        rgba(35, 0, 0, .88)
+    );
+}
+
+.biz-video-overlay span {
+    font-size: 12px;
+    font-weight: 800;
+    color: white;
+}
+
+.biz-video-overlay h2 {
+    color: white;
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.biz-video-overlay h3 {
+    color: white;
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.biz-video-overlay p {
+    color: white;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 650px;
+}
+
+.biz-video-controles {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px 8px;
+}
+
+.biz-video-controles button {
+    padding: 9px 13px;
+    border: 1px solid #c90000;
+    border-radius: 5px;
+    background: white;
+    color: #c90000;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.biz-video-controles button:hover {
+    background: #c90000;
+    color: white;
+}
+
+.biz-video-progreso {
+    flex: 1;
+    height: 5px;
+    background: #f3dddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.biz-video-progreso span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #d90000;
+    transition: width .3s;
+}
+
+.biz-video-nota {
+    padding: 0 15px 12px;
+    margin: 0;
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+}
+
+.biz-video-play {
+    cursor: pointer;
+    border: none;
+}
+
+@media (max-width: 600px) {
+    .biz-video-overlay {
+        padding: 18px;
+    }
+
+    .biz-video-overlay h2 {
+        font-size: 21px;
+    }
+
+    .biz-video-overlay h3 {
+        font-size: 16px;
+    }
+
+    .biz-video-overlay p {
+        font-size: 12px;
+    }
+
+    .biz-video-controles {
+        gap: 7px;
+        padding: 12px;
+    }
+
+    .biz-video-controles button {
+        padding: 8px;
+        font-size: 11px;
+    }
+}
 
