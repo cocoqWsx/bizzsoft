@@ -857,3 +857,9 @@ footer p{color:var(--gris)!important}
     }
 }
 
+/* Ocultar detalles debajo de las miniaturas.
+   Los datos se conservan para la presentación. */
+
+.biz-caso-detalle {
+    display: none !important;
+}
