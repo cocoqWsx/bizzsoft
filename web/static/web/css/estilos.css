@@ -863,3 +863,33 @@ footer p{color:var(--gris)!important}
 .biz-caso-detalle {
     display: none !important;
 }
+
+
+/* Resumen de los cuatro beneficios que BizzSoft busca generar */
+.biz-beneficios-resumen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto 0;
+}
+
+.biz-beneficios-resumen span {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    border: 1px solid #d71920;
+    border-radius: 999px;
+    background: #fff;
+    color: #c90000;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.biz-video-overlay .biz-video-beneficio {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,.45);
+    color: #fff;
+    font-weight: 700;
+}

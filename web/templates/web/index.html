@@ -55,21 +55,26 @@
     <div class="biz-proyectos-intro">
         <p class="v19-kicker">PROBLEMAS REALES · SOLUCIONES BIZSOFT</p>
         <h2 id="proyectos-titulo">Problemas reales. Soluciones que tienen sentido.</h2>
-        <p>Identificamos dificultades que enfrentan los negocios y entidades públicas y proponemos soluciones de gestión, tecnología o ambas, según cada necesidad.</p>
+        <p>Analizamos problemas de negocios y entidades públicas y diseñamos soluciones mediante gestión, tecnología o ambas. Buscamos aumentar ingresos, reducir costos, ahorrar tiempo y disminuir riesgos.</p>
+        <div class="biz-beneficios-resumen">
+            <span>↑ Aumentar ingresos</span>
+            <span>↓ Reducir costos</span>
+            <span>◷ Ahorrar tiempo</span>
+            <span>◇ Reducir riesgos</span>
+        </div>
     </div>
 
-    <div class="biz-proyectos-filtros" role="group" aria-label="Filtrar casos por categoría">
-        <button type="button" class="filtro-activo" data-filtro="todos" aria-pressed="true">Todas</button>
+    <div class="biz-proyectos-filtros" role="group" aria-label="Filtrar casos por tipo de solución">
+        <button type="button" class="filtro-activo" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filtro="gestion" aria-pressed="false">Gestión</button>
         <button type="button" data-filtro="tecnologia" aria-pressed="false">Tecnología</button>
-        <button type="button" data-filtro="consultoria" aria-pressed="false">Gestión</button>
-        <button type="button" data-filtro="publicas" aria-pressed="false">Entidades Públicas</button>
-        <button type="button" data-filtro="combinados" aria-pressed="false">Combinadas</button>
+        <button type="button" data-filtro="gestion-tecnologia" aria-pressed="false">Gestión + Tecnología</button>
     </div>
 
 <div class="biz-proyectos-grid">
 
     <!-- 1. COMERCIO -->
-    <article class="biz-proyectos-card" data-categoria="combinados">
+    <article class="biz-proyectos-card" data-beneficio="Ayuda a reducir pérdidas y costos por diferencias de inventario." data-categoria="gestion-tecnologia">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/problema-comercio.svg' %}" alt="Control de inventario en un comercio" loading="lazy">
             <button type="button" class="biz-video-play"
@@ -86,7 +91,7 @@
     </article>
 
     <!-- 2. CONSTRUCCIÓN -->
-    <article class="biz-proyectos-card" data-categoria="consultoria">
+    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo mediante una mejor planificación y coordinación de las obras." data-categoria="gestion">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Planificación de obras" loading="lazy">
             <button type="button" class="biz-video-play"
@@ -103,7 +108,7 @@
     </article>
 
     <!-- 3. INDUSTRIA -->
-    <article class="biz-proyectos-card" data-categoria="combinados">
+    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y riesgos asociados a interrupciones evitables." data-categoria="gestion-tecnologia">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/problema-industria.svg' %}" alt="Problemas de producción industrial" loading="lazy">
             <button type="button" class="biz-video-play"
@@ -119,7 +124,7 @@
     </article>
 
     <!-- 4. TALLER -->
-    <article class="biz-proyectos-card" data-categoria="consultoria">
+    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y mejorar el cumplimiento de los servicios." data-categoria="gestion">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/proyecto-taller-foto.jpg' %}" alt="Organización de trabajos en un taller" loading="lazy">
             <button type="button" class="biz-video-play"
@@ -136,7 +141,7 @@
     </article>
 
     <!-- 5. TRANSPORTE -->
-    <article class="biz-proyectos-card" data-categoria="combinados">
+    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y ahorrar tiempo en los recorridos y entregas." data-categoria="gestion-tecnologia">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/problema-logistica.svg' %}" alt="Gestión de transporte y logística" loading="lazy">
            <button type="button" class="biz-video-play"
@@ -152,7 +157,7 @@
     </article>
 
     <!-- 6. ENTIDAD PÚBLICA -->
-    <article class="biz-proyectos-card" data-categoria="publicas">
+    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y reducir riesgos mediante mayor trazabilidad de los expedientes." data-categoria="gestion-tecnologia">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/problema-publico.svg' %}" alt="Trámites acumulados en una entidad pública" loading="lazy">
         <button type="button" class="biz-video-play"
@@ -169,7 +174,7 @@
     </article>
 
     <!-- 7. MUNICIPALIDAD -->
-    <article class="biz-proyectos-card" data-categoria="publicas">
+    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y mejorar el seguimiento de las solicitudes ciudadanas." data-categoria="gestion-tecnologia">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/problema-publico.svg' %}" alt="Atención de solicitudes ciudadanas" loading="lazy">
         <button type="button" class="biz-video-play"
@@ -186,7 +191,7 @@
     </article>
 
     <!-- 8. ACTIVOS PÚBLICOS -->
-    <article class="biz-proyectos-card" data-categoria="publicas">
+    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y riesgos mediante un mejor control de los bienes públicos." data-categoria="gestion-tecnologia">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/problema-industria.svg' %}" alt="Control de bienes y activos públicos" loading="lazy">
             <button type="button" class="biz-video-play"
@@ -203,7 +208,7 @@
     </article>
 
     <!-- 9. OBRAS PÚBLICAS -->
-    <article class="biz-proyectos-card" data-categoria="publicas">
+    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y reducir riesgos con un seguimiento más ordenado de las obras." data-categoria="gestion">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Seguimiento de obras públicas" loading="lazy">
         <button type="button" class="biz-video-play"
@@ -220,7 +225,7 @@
     </article>
 
     <!-- 10. GESTIÓN DOCUMENTAL -->
-    <article class="biz-proyectos-card" data-categoria="publicas">
+    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y reducir riesgos al organizar y localizar la documentación." data-categoria="gestion-tecnologia">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Gestión documental institucional" loading="lazy">
         <button type="button" class="biz-video-play"
@@ -237,7 +242,7 @@
     </article>
 
     <!-- 11. ABASTECIMIENTO -->
-    <article class="biz-proyectos-card" data-categoria="combinados">
+    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y riesgos con una planificación y trazabilidad del abastecimiento." data-categoria="gestion-tecnologia">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/problema-publico.svg' %}" alt="Control de compras y abastecimiento" loading="lazy">
         <button type="button" class="biz-video-play"
@@ -254,7 +259,7 @@
     </article>
 
     <!-- 12. CIBERSEGURIDAD -->
-    <article class="biz-proyectos-card" data-categoria="tecnologia">
+    <article class="biz-proyectos-card" data-beneficio="Busca reducir riesgos de fraude, suplantación y accesos no autorizados." data-categoria="tecnologia" data-beneficio="Busca reducir riesgos de fraude, suplantación y accesos no autorizados.">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/proyecto-ciberseguridad-foto.jpg' %}" alt="Protección digital de una empresa" loading="lazy">
         <button type="button" class="biz-video-play"
@@ -271,7 +276,7 @@
     </article>
 
     <!-- 13. FINANZAS -->
-    <article class="biz-proyectos-card" data-categoria="consultoria">
+    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y dar mayor claridad para tomar decisiones financieras." data-categoria="gestion">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/proyecto-finanzas-foto.jpg' %}" alt="Organización financiera de un negocio" loading="lazy">
         <button type="button" class="biz-video-play"
@@ -288,7 +293,7 @@
     </article>
 
     <!-- 14. RESTAURANTE -->
-    <article class="biz-proyectos-card" data-categoria="combinados">
+    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos mediante un mejor control y aprovechamiento de los insumos." data-categoria="gestion-tecnologia">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/caso-restaurante.svg' %}" alt="Control de insumos en restaurante" loading="lazy">
             <button type="button" class="biz-video-play"
@@ -305,7 +310,7 @@
     </article>
 
     <!-- 15. SERVICIOS -->
-    <article class="biz-proyectos-card" data-categoria="consultoria">
+    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y evitar duplicidades en la programación de citas." data-categoria="gestion-tecnologia">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/caso-salon.svg' %}" alt="Organización de citas en un negocio de servicios" loading="lazy">
         <button type="button" class="biz-video-play"
@@ -322,7 +327,7 @@
     </article>
 
     <!-- 16. TIENDA DIGITAL -->
-    <article class="biz-proyectos-card" data-categoria="tecnologia">
+    <article class="biz-proyectos-card" data-beneficio="Busca aumentar oportunidades de venta y ahorrar tiempo en la gestión de pedidos." data-categoria="tecnologia">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/caso-tienda-online.svg' %}" alt="Gestión digital de pedidos de una tienda" loading="lazy">
         <button type="button" class="biz-video-play"
@@ -339,7 +344,7 @@
     </article>
 
     <!-- 17. SERVICIOS PROFESIONALES -->
-    <article class="biz-proyectos-card" data-categoria="consultoria">
+    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y mejorar la continuidad del seguimiento comercial." data-categoria="gestion">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Seguimiento de clientes y expedientes profesionales" loading="lazy">
         <button type="button" class="biz-video-play"
@@ -356,7 +361,7 @@
     </article>
 
     <!-- 18. PEQUEÑOS NEGOCIOS -->
-    <article class="biz-proyectos-card" data-categoria="combinados">
+    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y mejorar el control diario del negocio." data-categoria="gestion">
         <div class="biz-proyectos-video">
             <img src="{% static 'web/img/caso-pequeno-negocio.svg' %}" alt="Control de caja en pequeño negocio" loading="lazy">
         <button type="button" class="biz-video-play"
@@ -397,6 +402,7 @@
                 <h2 id="bizVideoTitulo"></h2>
                 <h3 id="bizVideoEtapa">El problema</h3>
                 <p id="bizVideoTexto"></p>
+                <p class="biz-video-beneficio" id="bizVideoBeneficio"></p>
             </div>
         </div>
 

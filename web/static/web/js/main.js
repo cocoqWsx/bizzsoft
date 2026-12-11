@@ -104,6 +104,7 @@ if (leadForm) {
     const titulo = document.getElementById("bizVideoTitulo");
     const etapa = document.getElementById("bizVideoEtapa");
     const texto = document.getElementById("bizVideoTexto");
+    const beneficio = document.getElementById("bizVideoBeneficio");
     const paso = document.getElementById("bizVideoPaso");
     const barra = document.getElementById("bizVideoBarra");
 
@@ -168,6 +169,9 @@ if (leadForm) {
         imagen.alt = foto.alt;
 
         titulo.textContent = nombre.textContent;
+        if (beneficio) {
+            beneficio.textContent = tarjeta.dataset.beneficio || "";
+        }
 
         escenas = Array.from(parrafos)
             .slice(0, 3)
@@ -196,6 +200,7 @@ if (leadForm) {
         modal.hidden = true;
 
         imagen.src = "";
+        if (beneficio) beneficio.textContent = "";
 
         document.body.style.overflow = "";
     }
