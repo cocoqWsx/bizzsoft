@@ -893,3 +893,29 @@ footer p{color:var(--gris)!important}
     color: #fff;
     font-weight: 700;
 }
+
+
+/* BizzSoft: líneas de consultoría empresarial, pública y tecnológica */
+.biz-lineas-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.biz-lineas-grid .v19-capability {
+    min-height: 310px;
+}
+.biz-lineas-grid .v19-capability h3 {
+    color: #b70000;
+}
+@media (max-width: 1050px) {
+    .biz-lineas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 700px) {
+    .biz-lineas-grid {
+        grid-template-columns: 1fr;
+    }
+    .biz-lineas-grid .v19-capability {
+        min-height: auto;
+        padding: 28px;
+    }
+}
