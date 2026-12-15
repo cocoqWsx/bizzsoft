@@ -895,27 +895,44 @@ footer p{color:var(--gris)!important}
 }
 
 
-/* BizzSoft: líneas de consultoría empresarial, pública y tecnológica */
-.biz-lineas-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.biz-lineas-grid .v19-capability {
-    min-height: 310px;
-}
-.biz-lineas-grid .v19-capability h3 {
-    color: #b70000;
-}
-@media (max-width: 1050px) {
-    .biz-lineas-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-@media (max-width: 700px) {
-    .biz-lineas-grid {
-        grid-template-columns: 1fr;
-    }
-    .biz-lineas-grid .v19-capability {
-        min-height: auto;
-        padding: 28px;
-    }
+/* BizzSoft - ajuste de portada: mas espacio para el texto en escritorio */
+@media (min-width: 901px) {
+  .hero-bizsoft {
+    padding: 76px 32px 64px !important;
+  }
+  .hero-bizsoft .hero-principal {
+    width: 100%;
+    max-width: 1280px;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    gap: 42px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-bizsoft .hero-copy {
+    text-align: left !important;
+    min-width: 0;
+  }
+  .hero-bizsoft .hero-copy h1 {
+    max-width: 720px !important;
+    font-size: clamp(44px, 4.5vw, 66px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -2.5px !important;
+    margin: 18px 0 20px !important;
+  }
+  .hero-bizsoft .hero-copy .hero-subtitulo-comercial,
+  .hero-bizsoft .hero-copy .hero-descripcion {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 690px !important;
+  }
+  .hero-bizsoft .hero-copy .hero-acciones {
+    justify-content: flex-start !important;
+  }
+  .hero-bizsoft .hero-confianza {
+    justify-content: flex-start !important;
+  }
+  .hero-bizsoft .hero-imagen-wrap {
+    width: 100%;
+    min-width: 0;
+  }
 }
