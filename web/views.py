@@ -28,7 +28,7 @@ def inicio(request):
         "description": "Desarrollo de aplicaciones móviles para empresas, integradas con software, inteligencia artificial, automatización, datos y ciberseguridad.",
         "areaServed": {"@type": "Country", "name": "Perú"}
     }, ensure_ascii=False)
-    whatsapp_number = "51978778434"  # Número público de contacto BizzSoft (Perú: +51)
+    whatsapp_number = os.getenv("WA_DISPLAY_NUMBER", "51989436441").strip()  # Número público de contacto BizzSoft (Perú: +51)
     return render(request, "web/index.html", {
         "canonical_url": canonical_url,
         "social_image_url": social_image_url,
