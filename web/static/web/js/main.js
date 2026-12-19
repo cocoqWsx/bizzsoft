@@ -1,5 +1,5 @@
 // BizzSoft: la web presenta los servicios; la atención conversacional ocurre en WhatsApp.
-const WHATSAPP_NUMBER = "51978778434";
+const WHATSAPP_NUMBER = "51989436441";
 const WHATSAPP_BASE = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 function abrirWhatsApp(mensaje) {
