@@ -25,7 +25,7 @@ def inicio(request):
     structured_data = json.dumps({
         "@context": "https://schema.org", "@type": "Organization", "name": "BizSoft",
         "url": canonical_url, "logo": social_image_url,
-        "description": "Desarrollo de aplicaciones móviles para empresas, integradas con software, inteligencia artificial, automatización, datos y ciberseguridad.",
+        "description": "Consultoría empresarial y de gestión pública. Identificamos oportunidades de mejora y diseñamos soluciones mediante gestión, tecnología o ambas, según cada necesidad.",
         "areaServed": {"@type": "Country", "name": "Perú"}
     }, ensure_ascii=False)
     whatsapp_number = os.getenv("WA_DISPLAY_NUMBER", "51989436441").strip()  # Número público de contacto BizzSoft (Perú: +51)
