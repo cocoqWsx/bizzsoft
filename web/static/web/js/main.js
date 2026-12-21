@@ -1,18 +1,30 @@
-// BizzSoft: la web presenta los servicios; la atención conversacional ocurre en WhatsApp.
+
+// ============================================================
+// BizzSoft | JavaScript principal
+// Mantiene WhatsApp, formulario, predictor, filtros y casos.
+// ============================================================
+
+"use strict";
+
+// WhatsApp Business de BizzSoft
 const WHATSAPP_NUMBER = "51989436441";
 const WHATSAPP_BASE = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 function abrirWhatsApp(mensaje) {
-    const texto = encodeURIComponent(mensaje || "Hola BizzSoft, quisiera información sobre sus soluciones.");
+    const texto = encodeURIComponent(
+        mensaje || "Hola BizzSoft, quisiera información sobre sus soluciones."
+    );
     window.open(`${WHATSAPP_BASE}?text=${texto}`, "_blank", "noopener,noreferrer");
 }
 
-// Los botones de sectores y demostraciones llevan la consulta directamente al único asistente: WhatsApp.
+// Los botones de sectores y demostraciones abren WhatsApp.
 document.querySelectorAll("[data-pregunta]").forEach((elemento) => {
     elemento.addEventListener("click", () => abrirWhatsApp(elemento.dataset.pregunta));
 });
 
-// El formulario tradicional sigue disponible como alternativa de contacto.
+// ------------------------------------------------------------
+// Formulario de contacto: POST /api/lead/ (Django)
+// ------------------------------------------------------------
 const leadForm = document.getElementById("leadForm");
 const leadEstado = document.getElementById("leadEstado");
 
@@ -20,84 +32,177 @@ function obtenerCookie(nombre) {
     const cookies = document.cookie ? document.cookie.split(";") : [];
     for (const cookie of cookies) {
         const item = cookie.trim();
-        if (item.startsWith(nombre + "=")) return decodeURIComponent(item.substring(nombre.length + 1));
+        if (item.startsWith(`${nombre}=`)) {
+            return decodeURIComponent(item.substring(nombre.length + 1));
+        }
     }
     return "";
 }
 
 if (leadForm) {
-    leadForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        leadEstado.textContent = "Enviando...";
+    leadForm.addEventListener("submit", async (evento) => {
+        evento.preventDefault();
+
+        if (leadEstado) leadEstado.textContent = "Enviando...";
+        const botonEnviar = leadForm.querySelector('[type="submit"]');
+        if (botonEnviar) botonEnviar.disabled = true;
+
         const payload = Object.fromEntries(new FormData(leadForm).entries());
+
         try {
             const respuesta = await fetch("/api/lead/", {
                 method: "POST",
                 credentials: "same-origin",
-                headers: { "Content-Type": "application/json", "X-CSRFToken": obtenerCookie("csrftoken") },
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": obtenerCookie("csrftoken")
+                },
                 body: JSON.stringify(payload)
             });
-            const data = await respuesta.json();
-            if (!respuesta.ok) throw new Error(data.error || "No se pudo enviar.");
-            leadEstado.textContent = data.mensaje;
+
+            let data = {};
+            try {
+                data = await respuesta.json();
+            } catch (_) {
+                data = {};
+            }
+
+            if (!respuesta.ok) {
+                throw new Error(data.error || data.mensaje || "No se pudo enviar la solicitud. Inténtalo nuevamente.");
+            }
+
+            if (leadEstado) {
+                leadEstado.textContent = data.mensaje || "Tu solicitud fue enviada correctamente.";
+            }
             leadForm.reset();
         } catch (error) {
-            leadEstado.textContent = error.message;
+            if (leadEstado) {
+                leadEstado.textContent = error.message || "Ocurrió un error al enviar el formulario.";
+            }
+        } finally {
+            if (botonEnviar) botonEnviar.disabled = false;
         }
     });
 }
 
-// BizSoft v9: demo local de predictor de ventas (tendencia lineal)
+// ------------------------------------------------------------
+// Predictor demostrativo de ventas: tendencia lineal simple
+// ------------------------------------------------------------
 (() => {
- const abrir=document.getElementById('abrir-predictor'), modal=document.getElementById('predictor-modal');
- const cerrar=document.getElementById('predictor-cerrar'), calcular=document.getElementById('calcular-prediccion');
- const resultado=document.getElementById('predictor-resultado'), contacto=document.getElementById('predictor-contacto');
- if(!abrir||!modal) return;
+    const abrir = document.getElementById("abrir-predictor");
+    const modal = document.getElementById("predictor-modal");
+    const cerrar = document.getElementById("predictor-cerrar");
+    const calcular = document.getElementById("calcular-prediccion");
+    const resultado = document.getElementById("predictor-resultado");
+    const contacto = document.getElementById("predictor-contacto");
 
+    if (!abrir || !modal) return;
 
-     const close=()=>{modal.hidden=true;document.body.style.overflow=''};
- abrir.addEventListener('click',()=>{modal.hidden=false;document.body.style.overflow='hidden'});
- cerrar.addEventListener('click',close); modal.addEventListener('click',e=>{if(e.target===modal) close()});
- calcular.addEventListener('click',()=>{
-   const y=[...modal.querySelectorAll('.venta-mes')].map(i=>Number(i.value));
-   if(y.some(v=>!Number.isFinite(v)||v<=0)){resultado.hidden=false;resultado.textContent='Completa los 6 meses con valores mayores que cero.';return;}
-   const n=y.length, xm=(n-1)/2, ym=y.reduce((a,b)=>a+b,0)/n;
-   let num=0,den=0; y.forEach((v,i)=>{num+=(i-xm)*(v-ym);den+=(i-xm)**2});
-   const slope=num/den, pred=Math.max(0,ym+slope*((n)-xm));
-   const pct=ym?((pred-y[n-1])/y[n-1])*100:0;
-   resultado.hidden=false;
-   resultado.innerHTML=`Estimación orientativa del próximo mes:<br><strong>${pred.toLocaleString('es-PE',{maximumFractionDigits:2})}</strong><br>Tendencia frente al último mes: ${pct>=0?'+':''}${pct.toFixed(1)}%. <small>Demo basada únicamente en tendencia histórica; un proyecto real incorporaría variables relevantes y evaluación del modelo.</small>`;
- });
- contacto.addEventListener('click',close);
+    const abrirModal = () => {
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (cerrar) cerrar.focus();
+    };
+
+    const cerrarModal = () => {
+        modal.hidden = true;
+        document.body.style.overflow = "";
+        abrir.focus();
+    };
+
+    abrir.addEventListener("click", abrirModal);
+    if (cerrar) cerrar.addEventListener("click", cerrarModal);
+
+    modal.addEventListener("click", (evento) => {
+        if (evento.target === modal) cerrarModal();
+    });
+
+    if (calcular && resultado) {
+        calcular.addEventListener("click", () => {
+            const valores = Array.from(modal.querySelectorAll(".venta-mes"))
+                .map((campo) => Number(campo.value));
+
+            if (valores.length !== 6 || valores.some((valor) => !Number.isFinite(valor) || valor <= 0)) {
+                resultado.hidden = false;
+                resultado.textContent = "Completa los 6 meses con valores mayores que cero.";
+                return;
+            }
+
+            const n = valores.length;
+            const promedioX = (n - 1) / 2;
+            const promedioY = valores.reduce((suma, valor) => suma + valor, 0) / n;
+
+            let numerador = 0;
+            let denominador = 0;
+
+            valores.forEach((valor, indice) => {
+                numerador += (indice - promedioX) * (valor - promedioY);
+                denominador += (indice - promedioX) ** 2;
+            });
+
+            const pendiente = denominador ? numerador / denominador : 0;
+            const estimacion = Math.max(0, promedioY + pendiente * (n - promedioX));
+            const ultimoMes = valores[n - 1];
+            const variacion = ultimoMes ? ((estimacion - ultimoMes) / ultimoMes) * 100 : 0;
+
+            resultado.hidden = false;
+            resultado.replaceChildren();
+
+            const etiqueta = document.createElement("span");
+            etiqueta.textContent = "Estimación orientativa del próximo mes:";
+            const salto1 = document.createElement("br");
+            const cifra = document.createElement("strong");
+            cifra.textContent = estimacion.toLocaleString("es-PE", { maximumFractionDigits: 2 });
+            const salto2 = document.createElement("br");
+            const tendencia = document.createElement("span");
+            tendencia.textContent = `Tendencia frente al último mes: ${variacion >= 0 ? "+" : ""}${variacion.toFixed(1)}%.`;
+
+            const nota = document.createElement("small");
+            nota.textContent = " Demo basada únicamente en tendencia histórica; un proyecto real incorporaría variables relevantes y evaluación del modelo.";
+
+            resultado.append(etiqueta, salto1, cifra, salto2, tendencia, nota);
+        });
+    }
+
+    if (contacto) contacto.addEventListener("click", cerrarModal);
+
+    document.addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape" && !modal.hidden) cerrarModal();
+    });
 })();
 
-
-// BizzSoft: filtros de miniaturas estáticas de proyectos.
+// ------------------------------------------------------------
+// Filtros de tarjetas de proyectos
+// ------------------------------------------------------------
 (() => {
     const filtros = document.querySelectorAll(".biz-proyectos-filtros button");
     const tarjetas = document.querySelectorAll(".biz-proyectos-card");
+
     filtros.forEach((boton) => {
         boton.addEventListener("click", () => {
-            const categoria = boton.dataset.filtro;
-            filtros.forEach((f) => {
-                const activo = f === boton;
-                f.classList.toggle("filtro-activo", activo);
-                f.setAttribute("aria-pressed", activo ? "true" : "false");
+            const categoria = boton.dataset.filtro || "todos";
+
+            filtros.forEach((filtro) => {
+                const activo = filtro === boton;
+                filtro.classList.toggle("filtro-activo", activo);
+                filtro.setAttribute("aria-pressed", activo ? "true" : "false");
             });
+
             tarjetas.forEach((tarjeta) => {
-                tarjeta.hidden = !(categoria === "todos" || tarjeta.dataset.categoria === categoria);
+                tarjeta.hidden = !(
+                    categoria === "todos" ||
+                    tarjeta.dataset.categoria === categoria
+                );
             });
         });
     });
 })();
-/* ======================================
-   BIZSSOFT - PRESENTACIÓN AUTOMÁTICA
-   DE CASOS
-   ====================================== */
 
+// ------------------------------------------------------------
+// Presentación automática de cada caso (3 escenas)
+// ------------------------------------------------------------
 (() => {
     const modal = document.getElementById("bizVideoModal");
-
     if (!modal) return;
 
     const imagen = document.getElementById("bizVideoImagen");
@@ -112,140 +217,128 @@ if (leadForm) {
     const anterior = document.getElementById("bizVideoAnterior");
     const siguiente = document.getElementById("bizVideoSiguiente");
 
-    const nombresEtapas = [
-        "El problema",
-        "La solución",
-        "Resultado esperado"
-    ];
+    const nombresEtapas = ["El problema", "La solución", "Resultado esperado"];
+    const DURACION_ESCENA = 10000;
 
     let escenas = [];
     let indice = 0;
     let temporizador = null;
+    let tarjetaActiva = null;
 
     function mostrarEscena() {
-        etapa.textContent = nombresEtapas[indice];
-        texto.textContent = escenas[indice];
+        if (!escenas.length) return;
 
-        paso.textContent = `0${indice + 1} / 03`;
+        if (etapa) etapa.textContent = nombresEtapas[indice];
+        if (texto) texto.textContent = escenas[indice];
+        if (paso) paso.textContent = `0${indice + 1} / 03`;
+        if (barra) barra.style.width = `${((indice + 1) / 3) * 100}%`;
 
-        barra.style.width =
-            `${((indice + 1) / 3) * 100}%`;
+        if (anterior) anterior.disabled = indice === 0;
+        if (siguiente) siguiente.disabled = indice === escenas.length - 1;
+    }
+
+    function detenerTemporizador() {
+        if (temporizador !== null) {
+            window.clearInterval(temporizador);
+            temporizador = null;
+        }
     }
 
     function iniciarTemporizador() {
-        clearInterval(temporizador);
-
-        temporizador = setInterval(() => {
-            if (indice < 2) {
-                indice++;
+        detenerTemporizador();
+        temporizador = window.setInterval(() => {
+            if (indice < escenas.length - 1) {
+                indice += 1;
                 mostrarEscena();
             } else {
-                clearInterval(temporizador);
+                detenerTemporizador();
             }
-        }, 10000);
+        }, DURACION_ESCENA);
     }
 
     function abrirPresentacion(tarjeta) {
-        const foto = tarjeta.querySelector(
-            ".biz-proyectos-video img"
-        );
-
-        const nombre = tarjeta.querySelector(
-            ".biz-caso-detalle h3"
-        );
-
-        const parrafos = tarjeta.querySelectorAll(
-            ".biz-caso-detalle p"
-        );
+        const foto = tarjeta.querySelector(".biz-proyectos-video img");
+        const nombre = tarjeta.querySelector(".biz-caso-detalle h3");
+        const parrafos = tarjeta.querySelectorAll(".biz-caso-detalle p");
 
         if (!foto || !nombre || parrafos.length < 3) {
-            console.error(
-                "No se encontraron los datos del caso BizzSoft."
-            );
+            console.error("No se encontraron los datos completos del caso BizzSoft.", tarjeta);
             return;
         }
 
-        imagen.src = foto.src;
-        imagen.alt = foto.alt;
+        escenas = Array.from(parrafos).slice(0, 3).map((parrafo) =>
+            parrafo.textContent
+                .replace(/^(Problema|Solución|Resultado esperado):\s*/i, "")
+                .trim()
+        );
 
-        titulo.textContent = nombre.textContent;
-        if (beneficio) {
-            beneficio.textContent = tarjeta.dataset.beneficio || "";
+        if (imagen) {
+            imagen.src = foto.currentSrc || foto.src;
+            imagen.alt = foto.alt || nombre.textContent.trim();
         }
+        if (titulo) titulo.textContent = nombre.textContent.trim();
+        if (beneficio) beneficio.textContent = tarjeta.dataset.beneficio || "";
 
-        escenas = Array.from(parrafos)
-            .slice(0, 3)
-            .map(parrafo => {
-                return parrafo.textContent
-                    .replace(
-                        /^(Problema|Solución|Resultado esperado):\s*/i,
-                        ""
-                    )
-                    .trim();
-            });
-
+        tarjetaActiva = tarjeta;
         indice = 0;
-
         mostrarEscena();
 
         modal.hidden = false;
         document.body.style.overflow = "hidden";
+        if (cerrar) cerrar.focus();
 
         iniciarTemporizador();
     }
 
     function cerrarPresentacion() {
-        clearInterval(temporizador);
-
+        detenerTemporizador();
         modal.hidden = true;
-
-        imagen.src = "";
+        if (imagen) {
+            imagen.removeAttribute("src");
+            imagen.alt = "";
+        }
         if (beneficio) beneficio.textContent = "";
-
         document.body.style.overflow = "";
+
+        if (tarjetaActiva) {
+            const boton = tarjetaActiva.querySelector(".biz-video-play");
+            if (boton) boton.focus();
+        }
+        tarjetaActiva = null;
     }
 
-    document.querySelectorAll(".biz-video-play")
-        .forEach(boton => {
-            boton.addEventListener("click", () => {
-                const tarjeta = boton.closest(
-                    ".biz-proyectos-card"
-                );
-
-                if (tarjeta) {
-                    abrirPresentacion(tarjeta);
-                }
-            });
+    document.querySelectorAll(".biz-video-play").forEach((boton) => {
+        boton.addEventListener("click", () => {
+            const tarjeta = boton.closest(".biz-proyectos-card");
+            if (tarjeta) abrirPresentacion(tarjeta);
         });
-
-    anterior.addEventListener("click", () => {
-        indice = Math.max(0, indice - 1);
-
-        mostrarEscena();
-        iniciarTemporizador();
     });
 
-    siguiente.addEventListener("click", () => {
-        indice = Math.min(2, indice + 1);
+    if (anterior) {
+        anterior.addEventListener("click", () => {
+            indice = Math.max(0, indice - 1);
+            mostrarEscena();
+            iniciarTemporizador();
+        });
+    }
 
-        mostrarEscena();
-        iniciarTemporizador();
+    if (siguiente) {
+        siguiente.addEventListener("click", () => {
+            indice = Math.min(escenas.length - 1, indice + 1);
+            mostrarEscena();
+            iniciarTemporizador();
+        });
+    }
+
+    if (cerrar) cerrar.addEventListener("click", cerrarPresentacion);
+
+    modal.addEventListener("click", (evento) => {
+        if (evento.target === modal) cerrarPresentacion();
     });
 
-    cerrar.addEventListener("click", cerrarPresentacion);
-
-    modal.addEventListener("click", evento => {
-        if (evento.target === modal) {
-            cerrarPresentacion();
-        }
-    });
-
-    document.addEventListener("keydown", evento => {
-        if (
-            evento.key === "Escape" &&
-            !modal.hidden
-        ) {
-            cerrarPresentacion();
-        }
+    document.addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape" && !modal.hidden) cerrarPresentacion();
+        if (!modal.hidden && evento.key === "ArrowLeft" && anterior) anterior.click();
+        if (!modal.hidden && evento.key === "ArrowRight" && siguiente) siguiente.click();
     });
 })();
