@@ -1,518 +1,938 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BizzSoft | Consultoría empresarial y de gestión pública</title>
-    <link rel="icon" type="image/png" href="{% static 'web/img/favicon-bizsoft-v14.png' %}?v=14">
-    <meta name="description" content="BizzSoft brinda consultoría empresarial y de gestión pública. Identificamos problemas, mejoramos la gestión y diseñamos soluciones organizativas o tecnológicas.">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="{{ canonical_url }}">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="es_PE">
-    <meta property="og:site_name" content="BizSoft">
-    <meta property="og:title" content="BizzSoft | Consultoría empresarial y de gestión pública">
-    <meta property="og:description" content="Consultoría para negocios y entidades públicas: gestión empresarial, gestión pública y tecnología.">
-    <meta property="og:url" content="{{ canonical_url }}">
-    <meta property="og:image" content="{{ social_image_url }}">
-    <meta property="og:image:alt" content="Logo de BizSoft">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="BizzSoft | Consultoría empresarial y de gestión pública">
-    <meta name="twitter:description" content="Mejoramos la gestión de negocios y entidades públicas mediante organización, análisis y tecnología cuando aporta valor.">
-    <meta name="twitter:image" content="{{ social_image_url }}">
-    <script type="application/ld+json">{{ structured_data|safe }}</script>
-    <link rel="stylesheet" href="{% static 'web/css/estilos.css' %}">
-</head>
-<body>
-<header class="header">
-    <nav class="navbar">
-        <a class="marca" href="#inicio"><img class="logo-header" src="{% static 'web/img/bizzsoft-logo-ciberseguridad_ok.png' %}" alt="Escudo BizzSoft"></a>
-        <div class="menu"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div>
-        <a class="boton-cotizar" href="https://wa.me/{{ whatsapp_number }}?text=Hola%20BizzSoft,%20quiero%20solicitar%20una%20soluci%C3%B3n." target="_blank" rel="noopener noreferrer">Solicitar una solución</a>
-    </nav>
-</header>
-<main>
-<section class="hero hero-bizsoft" id="inicio">
-  <div class="hero-principal">
-    <div class="hero-copy">
-      <p class="etiqueta">CONSULTORÍA EMPRESARIAL · GESTIÓN PÚBLICA · TECNOLOGÍA</p>
-      <h1>Encontramos el problema. Diseñamos <span>la solución adecuada.</span></h1>
-      <p class="hero-subtitulo-comercial">Consultoría empresarial y de gestión pública para mejorar organizaciones y servicios.</p>
-      <p class="hero-descripcion">Comprendemos cómo funciona tu negocio o entidad pública, observamos la gestión, la organización, los equipos y el uso de los recursos. Identificamos oportunidades de mejora y planteamos alternativas prácticas. Si basta con cambiar la gestión, no imponemos tecnología. Si una herramienta puede aportar valor, definimos una solución tecnológica adecuada.</p>
-      <div class="hero-acciones"><a class="btn-principal-comercial" href="https://wa.me/{{ whatsapp_number }}?text=Hola%20BizzSoft,%20quiero%20que%20me%20ayuden%20a%20identificar%20un%20problema%20y%20encontrar%20una%20soluci%C3%B3n." target="_blank" rel="noopener noreferrer">Cuéntanos qué problema tienes</a><a class="btn-secundario-comercial" href="#proyectos">Explorar soluciones</a></div>
-      <div class="hero-confianza"><span>🔎 Detectamos el problema</span><span>🧠 Encontramos la causa</span><span>🧩 Proponemos la solución</span></div>
-    </div>
-    <div class="hero-imagen-wrap"><img class="hero-imagen" src="{% static 'web/img/bizsoft-negocio-industria.jpg' %}" alt="Profesionales analizando soluciones tecnológicas para una empresa e industria"><div class="hero-imagen-etiqueta"><strong>De la necesidad a la solución</strong><span>Negocio · Tecnología · Ingeniería</span></div></div>
-  </div>
-</section>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--rojo:#d90000;--rojo-oscuro:#b70000;--texto:#b70000;--gris:#b70000;--borde:#f0bfc2;--fondo:#fff7f7}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--texto);background:#fff}
+a{text-decoration:none}.header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);border-bottom:1px solid #fff0f0}
+.navbar{max-width:1250px;min-height:76px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.marca{display:flex;align-items:center;gap:10px;color:var(--rojo);font-size:24px;font-weight:700}
+.logo-header{width:50px;height:50px;object-fit:contain}.menu{display:flex;gap:20px}.menu a{color:var(--texto);font-size:14px}.menu a:hover{color:var(--rojo)}
+.boton-cotizar,.lead-form button{background:var(--rojo);color:#fff;border:0;padding:13px 22px;border-radius:999px;font-weight:700;cursor:pointer}
+.hero{min-height:700px;padding:70px 20px 70px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo-hero{width:125px;height:125px;object-fit:contain;margin-bottom:18px}.etiqueta{color:var(--rojo);font-size:12px;letter-spacing:2px;font-weight:700}.etiqueta-blanca{color:#fff}
+.hero h1{max-width:950px;margin-top:16px;font-size:clamp(46px,6vw,72px);line-height:1.06;letter-spacing:-2px}.hero h1 span,.titulo-seccion h2 span,.sector h2 span{color:var(--rojo)}
+.hero-descripcion{max-width:780px;margin-top:24px;color:var(--gris);font-size:18px;line-height:1.7}
+.asistente-box{width:min(820px,100%);margin-top:36px}
+.chat{min-height:130px;max-height:360px;overflow:auto;background:#fff;border:1px solid var(--borde);border-radius:20px;padding:18px;text-align:left;box-shadow:0 8px 30px rgba(217,0,0,.06)}
+.mensaje{padding:12px 14px;margin:8px 0;border-radius:14px;line-height:1.55}.mensaje.bot{background:#fff7f7}.mensaje.user{background:#fff0f0;margin-left:12%}.mensaje ul{padding-left:20px;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;justify-content:center}.chips button{border:1px solid #fff0f0;background:#fff7f7;border-radius:999px;padding:10px 14px;cursor:pointer}.chips button:hover{border-color:var(--rojo);color:var(--rojo)}
+.buscador{display:flex;padding:6px;border:1px solid var(--borde);border-radius:999px;box-shadow:0 2px 8px rgba(217,0,0,.15);background:#fff}.buscador input{flex:1;border:0;outline:0;padding:16px 18px;font-size:16px}.buscador button{border:0;background:var(--rojo);color:#fff;padding:0 28px;border-radius:999px;cursor:pointer}
+.frase-marca{margin-top:34px;color:var(--gris);font-size:14px}
+.seccion,.contacto-wrap{max-width:1200px;margin:auto;padding:105px 24px}.titulo-seccion{max-width:800px;margin:auto;text-align:center}.titulo-seccion h2{font-size:clamp(38px,5vw,52px);margin:14px 0}.titulo-seccion>p:last-child{color:var(--gris);line-height:1.7}
+.pasos,.grid-soluciones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}.pasos div,.card{padding:28px;border-radius:18px;border:1px solid #fff0f0;background:#fff}.pasos strong{color:var(--rojo);font-size:24px}.pasos h3,.card h3{margin:12px 0 8px}.pasos p,.card p{color:var(--gris);line-height:1.6}
+.centrar{text-align:center;margin-top:36px}.boton-secundario{border:1px solid var(--rojo);background:#fff;color:var(--rojo);padding:13px 20px;border-radius:999px;font-weight:700;cursor:pointer}
+.card-icono{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff0f0;color:var(--rojo);font-size:23px}
+.sectores{display:grid;grid-template-columns:1fr 1fr}.sector{padding:95px max(7vw,30px)}.empresas{background:var(--fondo)}.estado{background:var(--rojo);color:#fff}.sector h2{font-size:clamp(38px,4vw,50px);margin:14px 0}.sector p{line-height:1.7}.empresas p{color:var(--gris)}.sector ul{margin-top:25px;padding-left:20px;line-height:2}
+.lead-form{max-width:850px;margin:45px auto 0;padding:30px;border:1px solid #fff0f0;border-radius:20px;box-shadow:0 10px 35px rgba(217,0,0,.06)}.dos-columnas{display:grid;grid-template-columns:1fr 1fr;gap:18px}.lead-form label{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;font-weight:700}.lead-form input,.lead-form textarea{width:100%;padding:14px;border:1px solid var(--borde);border-radius:12px;font:inherit}.lead-estado{margin-top:16px;line-height:1.5}
+footer{padding:55px max(8vw,24px);background:#d90000;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-marca{display:flex;align-items:center;gap:14px}.footer-marca img{width:60px;height:60px;object-fit:contain}.footer-marca h3{color:var(--rojo)}footer p{color:#d90000}
+@media(max-width:1050px){.menu{display:none}}@media(max-width:900px){.pasos,.grid-soluciones{grid-template-columns:1fr 1fr}.sectores{grid-template-columns:1fr}}
+@media(max-width:600px){.boton-cotizar{display:none}.pasos,.grid-soluciones,.dos-columnas{grid-template-columns:1fr}.buscador{flex-direction:column;border-radius:18px}.buscador button{padding:14px}.mensaje.user{margin-left:0}footer{flex-direction:column;align-items:flex-start}}
+
+/* Estado + ciudadanía */
+.estado-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 24px;
+}
+.estado-doble h3 {
+    margin: 0 0 12px;
+    font-size: 19px;
+}
+.estado-doble ul {
+    margin-top: 0;
+}
+.boton-estado {
+    margin-top: 18px;
+    border: 2px solid #fff;
+    background: transparent;
+    color: #fff;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.boton-estado:hover {
+    background: #fff;
+    color: #d90000;
+}
+@media (max-width: 900px) {
+    .estado-doble { grid-template-columns: 1fr; }
+}
+
+
+/* Tecnología personalizada */
+.tecnologia-personalizada{
+    background:#fff7f7;
+    padding:105px 24px;
+}
+.tecnologia-contenido{
+    max-width:1200px;
+    margin:auto;
+}
+.grid-tecnologia{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-top:52px;
+}
+.card-tecnologia{
+    background:#fff;
+    border:1px solid #f0dddd;
+    border-radius:18px;
+    padding:28px;
+}
+.card-tecnologia h3{
+    margin:12px 0 8px;
+}
+.card-tecnologia p{
+    color:var(--gris);
+    line-height:1.6;
+}
+@media(max-width:900px){
+    .grid-tecnologia{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+    .grid-tecnologia{grid-template-columns:1fr}
+}
+
+/* Ajuste visual para el nuevo robot BizSoft */
+.logo-header,.logo-hero,.footer-marca img{
+    object-fit:contain;
+}
+
+
+/* Ciberseguridad y prevención digital */
+.ciberseguridad-seccion{
+    background:#fff;
+    padding:105px 24px;
+}
+.ciber-contenido{
+    max-width:1200px;
+    margin:auto;
+}
+.grid-ciber{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-top:52px;
+}
+.card-ciber{
+    background:#fff7f7;
+    border:1px solid #f0dddd;
+    border-radius:18px;
+    padding:28px;
+}
+.card-ciber h3{
+    margin:12px 0 8px;
+}
+.card-ciber p{
+    color:var(--gris);
+    line-height:1.6;
+}
+.ciber-llamada{
+    margin-top:34px;
+    text-align:center;
+}
+.ciber-llamada p{
+    color:#d60000;
+    margin-bottom:18px;
+}
+@media(max-width:900px){
+    .grid-ciber{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+    .grid-ciber{grid-template-columns:1fr}
+}
+
+
+/* BizSoft AntiFraude */
+.antifraude-box{
+    margin-top:52px;
+    padding:34px;
+    border:1px solid #f0dddd;
+    border-radius:22px;
+    background:#fff7f7;
+}
+.antifraude-box h3{
+    margin:12px 0 14px;
+    font-size:clamp(28px,3vw,38px);
+    line-height:1.15;
+}
+.antifraude-box>div:first-child>p:last-child,
+.antifraude-nota{
+    color:var(--gris);
+    line-height:1.7;
+}
+.antifraude-pasos{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin:26px 0 22px;
+}
+.antifraude-pasos span{
+    padding:16px;
+    background:#fff;
+    border:1px solid #f0dddd;
+    border-radius:14px;
+}
+.antifraude-pasos strong{
+    display:block;
+    color:var(--rojo);
+    font-size:20px;
+    margin-bottom:6px;
+}
+.antifraude-nota{
+    margin-bottom:20px;
+    font-size:14px;
+}
+@media(max-width:900px){
+    .antifraude-pasos{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+    .antifraude-pasos{grid-template-columns:1fr}
+}
+
+
+/* Conversión del diagnóstico en solicitud de implementación */
+.cta-implementar{max-width:760px;margin:24px auto 0;padding:22px;border:1px solid #f0dddd;border-radius:18px;background:#fff7f7;text-align:center}
+.cta-implementar p{margin:5px 0 12px;line-height:1.55}
+.boton-implementar{border:0;background:var(--rojo);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;cursor:pointer;font:inherit}
+.origen-diagnostico{margin-bottom:22px;padding:16px 18px;border-left:4px solid var(--rojo);border-radius:10px;background:#fff7f7}
+.origen-diagnostico p{margin:6px 0 0;color:var(--gris);font-weight:400;line-height:1.5}
+
+/* Identidad BizSoft: escudo principal + robot como asistente */
+.logo-header{
+    width:auto;
+    height:90px;
+    object-fit:contain;
+    border-radius:0;
+    background:#fff;
+}
+.logo-hero{
+    width:260px;
+    height:280px;
+    object-fit:contain;
+    border-radius:0;
+    background:#fff;
+    box-shadow:none;
+    margin-bottom:8px;
+}
+.footer-marca img{
+    background:#fff;
+    border-radius:10px;
+    padding:4px;
+}
+.mensaje-con-avatar{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+}
+.avatar-asistente{
+    width:42px;
+    height:42px;
+    flex:0 0 42px;
+    object-fit:contain;
+    border-radius:50%;
+    background:#fff;
+    border:1px solid #f0dddd;
+}
+@media(max-width:600px){
+    .logo-hero{width:210px;height:225px}
+    .avatar-asistente{width:36px;height:36px;flex-basis:36px}
+}
+
+
+/* CORRECCION FINAL: mostrar el escudo completo sin recortes */
+.logo-header{
+    width:54px !important;
+    height:auto !important;
+    max-height:none !important;
+    object-fit:contain !important;
+    object-position:center !important;
+    display:block;
+    background:#fff !important;
+}
+.logo-hero{
+    width:240px !important;
+    height:auto !important;
+    max-height:none !important;
+    object-fit:contain !important;
+    object-position:center !important;
+    display:block;
+    margin:0 auto 18px !important;
+    background:#fff !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+}
+.hero{
+    overflow:visible !important;
+}
+.footer-marca img{
+    width:50px;
+    height:auto !important;
+    object-fit:contain !important;
+}
+@media(max-width:600px){
+    .logo-hero{width:190px !important;height:auto !important;}
+    .logo-header{width:46px !important;height:auto !important;}
+}
+
+/* Logo BizSoft v5 - escudo completo y limpio */
+.logo-hero {
+    width: 240px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto 18px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    filter: none !important;
+    border: 0 !important;
+}
+.logo-header {
+    object-fit: contain !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    filter: none !important;
+    border: 0 !important;
+}
+
+/* BizSoft v6 - escudo solo con fondo blanco */
+.logo-hero {
+    width: 250px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto 18px !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+.logo-header {
+    height: 52px !important;
+    width: auto !important;
+    object-fit: contain !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+}
+
+.hero,
+.hero-content {
+    overflow: visible !important;
+    background-color: #ffffff;
+}
+
+.hero-subtitulo-comercial{max-width:900px;margin-top:22px;font-size:clamp(22px,2.7vw,32px);line-height:1.25;font-weight:700}.hero-acciones{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}.btn-principal-comercial,.btn-secundario-comercial,.demo-boton{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:999px;font-weight:700;cursor:pointer;font:inherit}.btn-principal-comercial,.demo-boton{background:var(--rojo);color:#fff;border:2px solid var(--rojo)}.btn-secundario-comercial{background:#fff;color:var(--rojo);border:2px solid var(--rojo)}.demo-seccion{padding:105px 24px;background:#fff7f7}.demo-seccion>.titulo-seccion,.grid-demos,.demo-cta{max-width:1200px;margin-left:auto;margin-right:auto}.grid-demos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}.demo-card{display:flex;flex-direction:column;align-items:flex-start;padding:30px;background:#fff;border:1px solid #fff0f0;border-radius:22px;box-shadow:0 10px 30px rgba(217,0,0,.06)}.demo-icono{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:#fff0f0;font-size:28px}.demo-card>span{margin-top:20px;color:var(--rojo);font-size:11px;letter-spacing:1.4px;font-weight:800}.demo-card h3{font-size:24px;margin:10px 0}.demo-card p{color:var(--gris);line-height:1.65;margin-bottom:24px}.demo-card .demo-boton{margin-top:auto}.demo-cta{margin-top:30px;padding:26px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border:1px solid #f0dddd;border-radius:20px}@media(max-width:900px){.grid-demos{grid-template-columns:1fr}.demo-cta{flex-direction:column;text-align:center}}
+
+/* BizSoft v8 - perfil empresarial */
+.empresa-first{padding:95px 24px;background:#fff}.empresa-first-inner,.casos-inner{max-width:1200px;margin:auto}
+.empresa-first h2,.casos-demo h2{font-size:clamp(34px,4vw,54px);line-height:1.08;margin:12px 0 18px}.empresa-first h2 span,.casos-demo h2 span{color:var(--rojo)}
+.empresa-lead,.casos-intro{max-width:820px;color:var(--gris);font-size:18px;line-height:1.7}
+.empresa-beneficios{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}.empresa-beneficios article{padding:25px;border:1px solid #fff0f0;border-radius:18px;background:#fff}.empresa-beneficios strong{font-size:18px}.empresa-beneficios p{margin-top:10px;color:var(--gris);line-height:1.6}
+.casos-demo{padding:100px 24px;background:#fff}.casos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}.caso{padding:28px;border:1px solid #fff0f0;border-radius:20px}.caso-tag{font-size:11px;font-weight:800;letter-spacing:1.3px;color:var(--rojo)}.caso h3{font-size:22px;margin:12px 0 18px}.caso p{color:var(--gris);line-height:1.6;margin:8px 0}.caso a{display:inline-block;margin-top:18px;color:var(--rojo);font-weight:700}
+.casos-conversion{margin-top:28px;padding:28px;background:#fff7f7;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:24px}.casos-conversion p{margin-top:5px;color:var(--gris)}
+@media(max-width:950px){.empresa-beneficios{grid-template-columns:repeat(2,1fr)}.casos-grid{grid-template-columns:1fr}}@media(max-width:600px){.empresa-beneficios{grid-template-columns:1fr}.casos-conversion{flex-direction:column;align-items:flex-start}}
+
+/* BizSoft v9 - Predictor de ventas */
+.grid-demos{grid-template-columns:repeat(2,1fr)!important}.predictor-modal{position:fixed;inset:0;z-index:9999;background:rgba(183,0,0,.55);padding:24px;overflow:auto}.predictor-modal[hidden]{display:none}.predictor-panel{position:relative;max-width:760px;margin:5vh auto;background:#fff;border-radius:24px;padding:34px;box-shadow:0 24px 70px rgba(217,0,0,.2)}.predictor-panel h2{font-size:34px;margin:8px 0 12px}.predictor-panel>p{color:#b70000;line-height:1.6}.predictor-cerrar{position:absolute;right:18px;top:14px;border:0;background:transparent;font-size:34px;cursor:pointer}.predictor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}.predictor-grid label{font-size:13px;font-weight:700}.predictor-grid input{width:100%;margin-top:7px;padding:12px;border:1px solid #f0bfc2;border-radius:10px;font:inherit}.predictor-resultado{margin:22px 0;padding:20px;border-radius:16px;background:#fff7f7;border-left:4px solid var(--rojo);line-height:1.6}.predictor-resultado strong{font-size:26px;color:var(--rojo)}.predictor-contacto{margin-top:4px}@media(max-width:700px){.grid-demos{grid-template-columns:1fr!important}.predictor-grid{grid-template-columns:repeat(2,1fr)}.predictor-panel{padding:25px 18px}}
+
+
+/* BizSoft V11 - portada comercial simplificada */
+.sectores-v11{padding:100px 24px;background:#fff}.sectores-v11-inner{max-width:1200px;margin:auto}.sectores-v11-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}.sectores-v11-grid article{display:flex;flex-direction:column;align-items:flex-start;padding:26px;border:1px solid #fff0f0;border-radius:20px;background:#fff}.sector-v11-icono{font-size:34px;margin-bottom:14px}.sectores-v11-grid h3{font-size:21px;margin:0 0 10px}.sectores-v11-grid p{color:var(--gris);line-height:1.6;margin:0 0 22px}.sectores-v11-grid .demo-boton{margin-top:auto}.grid-demos-v11{grid-template-columns:repeat(3,1fr)!important}.contacto-v11{background:#fff}.hero .frase-marca{display:none}@media(max-width:950px){.sectores-v11-grid{grid-template-columns:repeat(2,1fr)}.grid-demos-v11{grid-template-columns:1fr!important}}@media(max-width:600px){.sectores-v11-grid{grid-template-columns:1fr}}
+
+
+/* V12 — portada enfocada en contratación */
+.necesidades-v12{padding:76px 22px;background:#fff}.necesidades-v12-inner{max-width:1180px;margin:auto}.necesidades-v12-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:30px}.necesidad-v12{border:1px solid #fff0f0;border-radius:18px;padding:24px 20px;background:#fff;box-shadow:0 8px 24px rgba(217,0,0,.045);display:flex;flex-direction:column}.necesidad-v12 .icono{font-size:32px}.necesidad-v12 h3{margin:14px 0 8px;font-size:19px}.necesidad-v12 p{line-height:1.55;flex:1}.necesidad-v12 button{margin-top:14px}.prueba-v12-intro{max-width:720px;margin:0 auto}.conversion-v12{padding:70px 22px;background:#fff5f5;text-align:center}.conversion-v12-inner{max-width:850px;margin:auto}.conversion-v12 h2{font-size:clamp(30px,4vw,48px);margin:8px 0 14px}.conversion-v12 h2 span{color:#d71920}.conversion-v12 p{font-size:18px;line-height:1.65}.conversion-v12 .hero-acciones{justify-content:center;margin-top:24px}.microconfianza-v12{margin-top:16px;font-size:14px!important;color:#b70000}.hero h1{max-width:920px}.hero-descripcion{max-width:760px}.soluciones-resumen-v12{padding:72px 22px;background:#fff7f7}.soluciones-resumen-v12 .empresa-beneficios{max-width:1180px;margin:30px auto 0}.sectores-v11{padding-top:70px}
+@media(max-width:1000px){.necesidades-v12-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.necesidades-v12-grid{grid-template-columns:1fr}.necesidades-v12{padding:55px 16px}}
+
+/* =========================================================
+   BizSoft V19 — Presentación tecnológica, limpia y narrativa
+   Inspiración de principio: grandes titulares, aire y producto.
+   Identidad propia BizSoft: rojo/blanco, sin copiar Apple.
+   ========================================================= */
+html{scroll-behavior:smooth}
+body{background:#fff;color:#b70000}
+.header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(217,0,0,.06)}
+.navbar{max-width:1180px!important;min-height:64px!important}.marca span{font-weight:800;letter-spacing:-.4px}.logo-header{height:34px!important;background:transparent!important}.menu a{font-size:13px!important}.boton-cotizar{border-radius:999px!important;padding:10px 16px!important}
+.hero{min-height:auto!important;padding:110px 24px 80px!important;text-align:center;background:radial-gradient(circle at 50% 0%,#fff0f1 0,#fff 38%)!important}
+.hero .etiqueta{font-size:12px;letter-spacing:2px;font-weight:800;color:#d71920}.hero h1{font-size:clamp(52px,7.3vw,102px)!important;line-height:.96!important;letter-spacing:-4px!important;max-width:1120px!important;margin:18px auto 28px!important}.hero h1 span{color:#d71920}.hero-subtitulo-comercial{font-size:clamp(22px,2.5vw,32px)!important;max-width:800px!important;margin:0 auto!important;letter-spacing:-.7px}.hero-descripcion{font-size:17px!important;line-height:1.65!important;color:#b70000!important;margin:22px auto 0!important}.hero-acciones{gap:10px!important}.btn-principal-comercial,.btn-secundario-comercial{padding:13px 22px!important;font-size:15px!important;text-decoration:none}.btn-secundario-comercial{border-color:#f0bfc2!important;color:#b70000!important}.btn-secundario-comercial:hover{border-color:#d71920!important;color:#d71920!important}
+.v19-intro{padding:110px 24px 60px;text-align:center}.v19-intro-inner{max-width:1000px;margin:auto}.v19-kicker{font-size:13px;font-weight:800;letter-spacing:1.8px;color:#d71920}.v19-intro h2,.v19-section-title{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-2.8px;margin:14px auto 20px}.v19-intro p{max-width:760px;margin:auto;color:#b70000;font-size:20px;line-height:1.55}
+.v19-story{max-width:1240px;margin:0 auto;padding:36px 24px 100px;display:grid;gap:24px}.v19-feature{min-height:560px;border-radius:36px;padding:58px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}.v19-feature::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;right:-100px;bottom:-160px;background:rgba(215,25,32,.08)}.v19-feature-light{background:#fff7f7}.v19-feature-red{background:linear-gradient(145deg,#b80812,#e51b24);color:#fff}.v19-feature-red::after{background:rgba(255,255,255,.1)}.v19-feature-soft{background:linear-gradient(145deg,#fff7f7,#fff7f7)}.v19-feature-dark{background:#b70000;color:#fff}.v19-feature-dark::after{background:rgba(215,25,32,.25)}.v19-feature-number{font-size:14px;font-weight:800;letter-spacing:1.4px;opacity:.72}.v19-feature h3{font-size:clamp(42px,5vw,72px);line-height:1;letter-spacing:-2.5px;max-width:850px;margin:18px 0}.v19-feature p{font-size:20px;line-height:1.55;max-width:700px;margin:0;opacity:.78}.v19-feature-action{margin-top:32px;position:relative;z-index:2}.v19-feature .demo-boton{border-radius:999px}.v19-feature-red .demo-boton,.v19-feature-dark .demo-boton{background:#fff;color:#b80812;border-color:#fff}
+.asistente-box{max-width:1000px!important;margin:70px auto 0!important;border:1px solid #fff0f0!important;border-radius:30px!important;box-shadow:0 24px 70px rgba(217,0,0,.07)!important;text-align:left}.cta-implementar{max-width:1000px!important;margin:18px auto!important}
+.v19-capabilities{padding:110px 24px;background:#fff7f7}.v19-capabilities-inner{max-width:1200px;margin:auto}.v19-capabilities-head{text-align:center;max-width:900px;margin:0 auto 50px}.v19-capabilities-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.v19-capability{background:#fff;border-radius:28px;padding:38px;min-height:250px}.v19-capability-icon{font-size:34px}.v19-capability h3{font-size:28px;letter-spacing:-.7px;margin:18px 0 10px}.v19-capability p{color:#b70000;line-height:1.6}.v19-capability a{display:inline-block;margin-top:18px;color:#d71920;font-weight:700;text-decoration:none}
+.sectores-v11,.demo-seccion,.seccion{padding:110px 24px!important}.titulo-seccion h2{font-size:clamp(40px,5vw,64px)!important;line-height:1.03!important;letter-spacing:-2px!important}.sectores-v11-grid article,.demo-card{border:0!important;border-radius:26px!important;background:#fff7f7!important;box-shadow:none!important}.pasos-v15{max-width:1180px;margin:50px auto 0!important}.pasos-v15>div{border-radius:24px!important}.conversion-v12{padding:120px 24px!important;background:#d71920!important;color:#fff}.conversion-v12 .etiqueta,.conversion-v12 h2 span{color:#fff!important}.conversion-v12 p{max-width:760px;margin-left:auto;margin-right:auto}.conversion-v12 .btn-principal-comercial{background:#fff!important;color:#d71920!important;border-color:#fff!important}.conversion-v12 .btn-secundario-comercial{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.6)!important}.conversion-v12 .microconfianza-v12{color:rgba(255,255,255,.78)!important}.contacto-wrap{padding:110px 24px!important}.lead-form{border-radius:28px!important;box-shadow:0 18px 60px rgba(217,0,0,.06)!important}
+footer{padding:45px 24px!important}
+@media(max-width:850px){.hero h1{letter-spacing:-2.5px!important}.v19-feature{min-height:460px;padding:36px;border-radius:28px}.v19-capabilities-grid{grid-template-columns:1fr}.v19-feature h3{letter-spacing:-1.5px}.menu{display:none!important}}
+@media(max-width:560px){.hero{padding:78px 18px 55px!important}.hero h1{font-size:48px!important;letter-spacing:-2px!important}.v19-intro{padding:75px 18px 35px}.v19-story{padding:25px 14px 70px}.v19-feature{padding:28px;min-height:420px}.v19-feature h3{font-size:40px}.v19-feature p{font-size:17px}.v19-capabilities{padding:75px 16px}.v19-capability{padding:28px}.navbar{padding-left:14px!important;padding-right:14px!important}.boton-cotizar{font-size:12px!important}}
+
+
+/* BizSoft: investigación e innovación, versión 1 */
+.biz-investigacion{background:#fff;padding:88px 24px 96px;scroll-margin-top:90px}
+.biz-investigacion-intro{max-width:940px;margin:0 auto 34px;text-align:center}
+.biz-investigacion-intro h2{font-size:clamp(30px,4.5vw,52px);letter-spacing:-1.5px;line-height:1.13;margin:15px 0 18px;color:#b70000}
+.biz-investigacion-intro>p:last-child{color:#b70000;font-size:17px;line-height:1.75}
+.biz-investigacion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1100px;margin:auto}
+.biz-proyecto{border:1px solid #fff0f0;border-radius:24px;padding:30px;background:#fff;box-shadow:0 8px 30px rgba(217,0,0,.035)}
+.biz-proyecto-icon{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#fff0f1;color:#c40018;font-size:28px;margin-bottom:20px}
+.biz-estado{display:inline-block;color:#b70000;background:#fff3f3;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;margin-left:8px}
+.biz-estado-servicio{color:#b70000;background:#fff0f0}
+.biz-proyecto h3{font-size:22px;line-height:1.25;margin:5px 0 12px}
+.biz-proyecto p{color:#b70000;line-height:1.7;font-size:15px}
+.biz-investigacion-cta{max-width:1100px;margin:32px auto 0;padding:26px;border-radius:22px;background:#fff7f7;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.biz-investigacion-cta p{font-size:19px;font-weight:700}
+.biz-investigacion-cta a{display:inline-block;text-align:center}
+@media(max-width:760px){.biz-investigacion{padding:65px 16px}.biz-investigacion-grid{grid-template-columns:1fr}.biz-proyecto{padding:24px}.biz-investigacion-cta{flex-direction:column;text-align:center}.biz-estado{margin-left:0}}
+
+/* V23: navegación simple y galería de proyectos */
+.biz-oculto{display:none!important}
+.biz-proyectos-section{padding:100px 24px;background:#fff;scroll-margin-top:90px}
+.biz-proyectos-intro{text-align:center;max-width:800px;margin:0 auto 44px}
+.biz-proyectos-intro h2{font-size:clamp(38px,5.2vw,68px);line-height:1.06;letter-spacing:-2px;margin:12px 0 18px;color:#b70000}
+.biz-proyectos-intro>p:last-child{font-size:18px;line-height:1.6;color:#b70000}
+.biz-proyectos-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.biz-proyectos-card{border:1px solid #fff0f0;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 16px 50px rgba(217,0,0,.045);transition:transform .2s,box-shadow .2s}
+.biz-proyectos-card:hover{transform:translateY(-4px);box-shadow:0 22px 60px rgba(217,0,0,.09)}
+.biz-proyectos-card img{display:block;width:100%;height:250px;object-fit:cover;background:#fff7f7}
+.biz-proyectos-content{padding:26px 30px 32px}
+.biz-proyectos-status{display:inline-block;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:.2px}
+.biz-proyectos-status.listo{background:#fff0f0;color:#b70000}
+.biz-proyectos-status.desarrollo{background:#fff7f7;color:#b70000}
+.biz-proyectos-content h3{font-size:27px;letter-spacing:-.7px;margin:16px 0 10px;color:#b70000}
+.biz-proyectos-content p{font-size:16px;line-height:1.65;color:#b70000;min-height:78px}
+.biz-proyectos-content a{display:inline-block;margin-top:15px;color:#cf1722;font-weight:750;text-decoration:none}
+.biz-proyectos-content a:hover{text-decoration:underline}
+#servicios,#nosotros,#contacto{scroll-margin-top:85px}
+@media(max-width:700px){.biz-proyectos-section{padding:72px 16px}.biz-proyectos-grid{grid-template-columns:1fr;gap:20px}.biz-proyectos-card img{height:210px}.biz-proyectos-content{padding:22px}.biz-proyectos-content p{min-height:0}}
+
+/* BizzSoft — actualización comercial multidisciplinaria */
+.hero-bizsoft{display:block!important;min-height:0!important;padding:72px 24px 64px!important;background:linear-gradient(180deg,#fff8f8 0%,#fff 100%)!important;text-align:left!important}
+.hero-principal{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:54px}
+.hero-copy{text-align:left}.hero-copy .etiqueta{color:#d71920}.hero-copy h1{font-size:clamp(44px,5.2vw,70px)!important;line-height:1.02!important;letter-spacing:-2.8px!important;margin:18px 0 20px!important}.hero-copy h1 span{color:#d71920}.hero-copy .hero-subtitulo-comercial{font-size:clamp(20px,2.1vw,26px)!important;line-height:1.35!important;margin:0!important;font-weight:700;max-width:650px}.hero-copy .hero-descripcion{font-size:16px!important;line-height:1.75!important;color:#b70000!important;margin:18px 0 0!important}.hero-copy .hero-acciones{justify-content:flex-start;margin-top:25px}.hero-copy .btn-principal-comercial{background:#d71920!important;color:white!important;border:2px solid #d71920!important}.hero-copy .btn-secundario-comercial{background:white!important;color:#d71920!important;border:2px solid #f0bfc2!important}.hero-confianza{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:25px;color:#b70000;font-size:12px;font-weight:700}.hero-imagen-wrap{position:relative;min-height:390px;border-radius:26px;overflow:hidden;box-shadow:0 24px 65px rgba(70,20,20,.16)}.hero-imagen{width:100%;height:430px;display:block;object-fit:cover;object-position:center}.hero-imagen-etiqueta{position:absolute;left:20px;right:20px;bottom:20px;padding:16px 20px;border:1px solid rgba(255,255,255,.55);border-radius:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:4px;color:#b70000}.hero-imagen-etiqueta strong{font-size:17px}.hero-imagen-etiqueta span{font-size:12px;color:#b70000}.hero-bizsoft .asistente-box{margin:55px auto 0;max-width:900px}.hero-bizsoft .chat{box-shadow:0 12px 35px rgba(217,0,0,.06)}
+.marca .logo-header{width:42px!important;height:42px!important;object-fit:contain!important}.marca span{font-size:24px!important}.footer-marca img{object-fit:contain}
+.biz-proyectos-card img{height:265px!important;object-fit:cover!important;transition:transform .45s ease}.biz-proyectos-card:hover img{transform:scale(1.035)}.biz-proyectos-card{overflow:hidden}.biz-proyectos-content p{min-height:84px}
+.sectores-v11{background:#fff!important}.sectores-v11-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.sectores-v11-grid article{background:#fff!important;border:1px solid #f0dddd!important;box-shadow:0 12px 32px rgba(110,0,0,.045)!important;transition:transform .2s,box-shadow .2s}.sectores-v11-grid article:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(110,0,0,.09)!important}.sectores-v11-grid h3{color:#b70000}.sectores-v11-grid p{font-size:14px;line-height:1.7}.sectores-v11-grid .demo-boton{font-size:13px;padding:10px 15px}
+.v19-capabilities-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.conversion-v12{background:#c8101e!important}.conversion-v12 .btn-principal-comercial{background:#fff!important;color:#c8101e!important}.conversion-v12 .btn-secundario-comercial{background:transparent!important;color:#fff!important}
+@media(max-width:900px){.hero-principal{grid-template-columns:1fr;gap:30px}.hero-copy{text-align:center}.hero-copy .hero-acciones{justify-content:center}.hero-confianza{justify-content:center}.hero-imagen-wrap{min-height:280px}.hero-imagen{height:340px}.sectores-v11-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.v19-capabilities-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hero-bizsoft{padding:50px 17px 45px!important}.hero-copy h1{font-size:44px!important;letter-spacing:-2px!important}.hero-copy .hero-subtitulo-comercial{font-size:19px!important}.hero-imagen{height:260px}.hero-imagen-wrap{min-height:260px;border-radius:20px}.hero-bizsoft .asistente-box{margin-top:38px}.hero-confianza{font-size:11px;gap:9px}.sectores-v11-grid,.v19-capabilities-grid{grid-template-columns:1fr!important}.biz-proyectos-card img{height:220px!important}}
+
+/* Identidad clara: rojo y blanco, sin pie de página oscuro */
+footer{background:#fff!important;color:#b70000!important;border-top:1px solid #f1dada!important}footer p{color:#b70000!important}.footer-marca h3{color:#d71920!important}.footer-marca p{color:#b70000!important}
+
+
+/* Acceso directo a WhatsApp Business */
+.whatsapp-flotante { position:fixed; right:22px; bottom:22px; z-index:999; display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:999px; background:#d90000; color:#fff; font-weight:700; text-decoration:none; box-shadow:0 8px 24px rgba(217,0,0,.2); transition:transform .2s ease,box-shadow .2s ease; }
+.whatsapp-flotante:hover { color:#fff; transform:translateY(-3px); box-shadow:0 12px 28px rgba(217,0,0,.24); }
+.whatsapp-flotante-icono { font-size:23px; line-height:1; }
+@media(max-width:600px) { .whatsapp-flotante { right:14px; bottom:14px; padding:12px 15px; } }
+
+
+/* V25: ya no existe chat embebido; WhatsApp es el único asistente conversacional. */
+.asistente-box, .cta-implementar { display: none !important; }
+
+/* BizzSoft: consultoría integral y marca representada únicamente por el escudo */
+.marca{gap:0;min-width:54px;justify-content:center}
+.logo-header{width:54px!important;height:54px!important;object-fit:contain!important}
+.footer-marca{gap:14px}
+footer{background:#fff!important;color:var(--texto)!important;border-top:1px solid #fff0f0}
+footer p{color:var(--gris)!important}
+.footer-marca h3{color:var(--rojo)!important}
+.footer-marca img{background:#fff!important;border-radius:0!important;padding:0!important}
+@media(max-width:600px){.logo-header{width:46px!important;height:46px!important}}
 
 
 
+/* ==========================================
+   BIZSSOFT - PROYECTOS CON APARIENCIA DE VIDEO
+   ========================================== */
 
-<section class="biz-proyectos-section" id="proyectos" aria-labelledby="proyectos-titulo">
+.biz-proyectos-section {
+    padding: 45px 20px;
+    background: #fff;
+}
 
-    <div class="biz-proyectos-intro">
-        <p class="v19-kicker">PROBLEMAS REALES · SOLUCIONES BIZSOFT</p>
-        <h2 id="proyectos-titulo">Problemas reales. Soluciones que tienen sentido.</h2>
-        <p>Analizamos problemas de negocios y entidades públicas y diseñamos soluciones mediante gestión, tecnología o ambas. Buscamos aumentar ingresos, reducir costos, ahorrar tiempo y disminuir riesgos.</p>
-        <div class="biz-beneficios-resumen">
-            <span>↑ Aumentar ingresos</span>
-            <span>↓ Reducir costos</span>
-            <span>◷ Ahorrar tiempo</span>
-            <span>◇ Reducir riesgos</span>
-        </div>
-    </div>
+.biz-proyectos-intro {
+    max-width: 1050px;
+    margin: 0 auto 18px;
+}
 
-    <div class="biz-proyectos-filtros" role="group" aria-label="Filtrar casos por tipo de solución">
-        <button type="button" class="filtro-activo" data-filtro="todos" aria-pressed="true">Todos</button>
-        <button type="button" data-filtro="gestion" aria-pressed="false">Gestión</button>
-        <button type="button" data-filtro="tecnologia" aria-pressed="false">Tecnología</button>
-        <button type="button" data-filtro="gestion-tecnologia" aria-pressed="false">Gestión + Tecnología</button>
-    </div>
+.biz-proyectos-intro h2 {
+    color: #d90000;
+    font-size: 28px;
+    margin: 5px 0 8px;
+}
 
-<div class="biz-proyectos-grid">
+.biz-proyectos-intro > p:last-child {
+    color: #666;
+    font-size: 13px;
+    max-width: 600px;
+    line-height: 1.5;
+}
 
-    <!-- 1. COMERCIO -->
-    <article class="biz-proyectos-card" data-beneficio="Ayuda a reducir pérdidas y costos por diferencias de inventario." data-categoria="gestion-tecnologia">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/problema-comercio.svg' %}" alt="Control de inventario en un comercio" loading="lazy">
-            <button type="button" class="biz-video-play"
-             aria-label="Ver presentación del caso">▶</button>    
-            <span class="biz-video-label">COMERCIO · INVENTARIO Y PÉRDIDAS</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Control de inventario</h3>
-            <p><strong>Problema:</strong> productos sin registrar, diferencias de stock y compras innecesarias.</p>
-            <p><strong>Solución:</strong> reorganizar el inventario e implementar un registro digital de entradas y salidas.</p>
-            <p><strong>Resultado esperado:</strong> mayor control de existencias y reducción de pérdidas.</p>
-            <span>Gestión + Tecnología</span>
-        </div>
-    </article>
+/* FILTROS */
 
-    <!-- 2. CONSTRUCCIÓN -->
-    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo mediante una mejor planificación y coordinación de las obras." data-categoria="gestion">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Planificación de obras" loading="lazy">
-            <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>
-            <span class="biz-video-label">CONSTRUCCIÓN · DEMORAS EN OBRAS</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Organización de obras</h3>
-            <p><strong>Problema:</strong> retrasos por falta de coordinación, planificación y asignación de responsabilidades.</p>
-            <p><strong>Solución:</strong> reorganizar actividades, responsables, prioridades y cronogramas de trabajo.</p>
-            <p><strong>Resultado esperado:</strong> mejor coordinación y seguimiento de los avances.</p>
-            <span>Gestión</span>
-        </div>
-    </article>
+.biz-proyectos-filtros {
+    max-width: 1050px;
+    margin: 0 auto 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
 
-    <!-- 3. INDUSTRIA -->
-    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y riesgos asociados a interrupciones evitables." data-categoria="gestion-tecnologia">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/problema-industria.svg' %}" alt="Problemas de producción industrial" loading="lazy">
-            <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>            <span class="biz-video-label">INDUSTRIA · PARADAS DE PRODUCCIÓN</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Continuidad de producción</h3>
-            <p><strong>Problema:</strong> interrupciones frecuentes por mantenimiento tardío y falta de control de equipos.</p>
-            <p><strong>Solución:</strong> establecer mantenimiento preventivo, responsables y registros digitales de incidencias.</p>
-            <p><strong>Resultado esperado:</strong> mejor seguimiento de equipos y menos interrupciones evitables.</p>
-            <span>Gestión + Tecnología</span>
-        </div>
-    </article>
+.biz-proyectos-filtros button {
+    background: #fff;
+    color: #d90000;
+    border: 1px solid #d90000;
+    border-radius: 5px;
+    padding: 7px 13px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
 
-    <!-- 4. TALLER -->
-    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y mejorar el cumplimiento de los servicios." data-categoria="gestion">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/proyecto-taller-foto.jpg' %}" alt="Organización de trabajos en un taller" loading="lazy">
-            <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>
-            <span class="biz-video-label">TALLER · DESORDEN EN SERVICIOS</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Organización de servicios</h3>
-            <p><strong>Problema:</strong> trabajos olvidados, entregas tardías y falta de seguimiento de clientes.</p>
-            <p><strong>Solución:</strong> organizar órdenes de servicio, responsables, prioridades y fechas de entrega.</p>
-            <p><strong>Resultado esperado:</strong> mejor coordinación y cumplimiento de los trabajos.</p>
-            <span>Gestión</span>
-        </div>
-    </article>
+.biz-proyectos-filtros button:hover,
+.biz-proyectos-filtros button.filtro-activo {
+    background: #d90000;
+    color: #fff;
+}
 
-    <!-- 5. TRANSPORTE -->
-    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y ahorrar tiempo en los recorridos y entregas." data-categoria="gestion-tecnologia">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/problema-logistica.svg' %}" alt="Gestión de transporte y logística" loading="lazy">
-           <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>            <span class="biz-video-label">TRANSPORTE · RETRASOS Y RUTAS</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Control de transporte</h3>
-            <p><strong>Problema:</strong> entregas retrasadas, recorridos poco eficientes y falta de control de unidades.</p>
-            <p><strong>Solución:</strong> reorganizar rutas y horarios e implementar seguimiento digital de entregas y vehículos.</p>
-            <p><strong>Resultado esperado:</strong> mayor control de recorridos y cumplimiento de entregas.</p>
-            <span>Gestión + Tecnología</span>
-        </div>
-    </article>
+/* TARJETAS */
 
-    <!-- 6. ENTIDAD PÚBLICA -->
-    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y reducir riesgos mediante mayor trazabilidad de los expedientes." data-categoria="gestion-tecnologia">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/problema-publico.svg' %}" alt="Trámites acumulados en una entidad pública" loading="lazy">
-        <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>    
-        <span class="biz-video-label">ENTIDAD PÚBLICA · TRÁMITES ATRASADOS</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Gestión de trámites</h3>
-            <p><strong>Problema:</strong> expedientes acumulados y falta de claridad sobre quién debe atender cada solicitud.</p>
-            <p><strong>Solución:</strong> reorganizar la distribución de tareas y establecer un sistema de seguimiento de expedientes.</p>
-            <p><strong>Resultado esperado:</strong> mayor trazabilidad y mejor control de los tiempos de atención.</p>
-            <span>Gestión + Tecnología</span>
-        </div>
-    </article>
+.biz-proyectos-grid {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
 
-    <!-- 7. MUNICIPALIDAD -->
-    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y mejorar el seguimiento de las solicitudes ciudadanas." data-categoria="gestion-tecnologia">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/problema-publico.svg' %}" alt="Atención de solicitudes ciudadanas" loading="lazy">
-        <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>  
-        <span class="biz-video-label">MUNICIPALIDAD · ATENCIÓN CIUDADANA</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Atención al ciudadano</h3>
-            <p><strong>Problema:</strong> ciudadanos que no reciben información sobre el estado de sus solicitudes.</p>
-            <p><strong>Solución:</strong> definir responsables y etapas de atención, junto con un canal digital de consulta.</p>
-            <p><strong>Resultado esperado:</strong> mejor información y seguimiento de las solicitudes ciudadanas.</p>
-            <span>Gestión + Tecnología</span>
-        </div>
-    </article>
+.biz-proyectos-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.07);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
 
-    <!-- 8. ACTIVOS PÚBLICOS -->
-    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y riesgos mediante un mejor control de los bienes públicos." data-categoria="gestion-tecnologia">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/problema-industria.svg' %}" alt="Control de bienes y activos públicos" loading="lazy">
-            <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>
-            <span class="biz-video-label">GESTIÓN PÚBLICA · CONTROL DE ACTIVOS</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Control de bienes públicos</h3>
-            <p><strong>Problema:</strong> información desactualizada sobre ubicación, estado y responsables de los bienes.</p>
-            <p><strong>Solución:</strong> ordenar el inventario y establecer un registro digital de asignaciones y movimientos.</p>
-            <p><strong>Resultado esperado:</strong> información más organizada y mayor control de los recursos.</p>
-            <span>Gestión + Tecnología</span>
-        </div>
-    </article>
+.biz-proyectos-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(217,0,0,.13);
+}
 
-    <!-- 9. OBRAS PÚBLICAS -->
-    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y reducir riesgos con un seguimiento más ordenado de las obras." data-categoria="gestion">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/proyecto-ingenieria-foto.jpg' %}" alt="Seguimiento de obras públicas" loading="lazy">
-        <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>      
-        <span class="biz-video-label">OBRAS PÚBLICAS · SEGUIMIENTO</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Seguimiento de obras</h3>
-            <p><strong>Problema:</strong> dificultades para conocer avances, retrasos y actividades pendientes.</p>
-            <p><strong>Solución:</strong> establecer indicadores de avance, reportes periódicos y responsables de seguimiento.</p>
-            <p><strong>Resultado esperado:</strong> información más clara para supervisar y tomar decisiones.</p>
-            <span>Gestión</span>
-        </div>
-    </article>
+/* MINIATURA HORIZONTAL */
 
-    <!-- 10. GESTIÓN DOCUMENTAL -->
-    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y reducir riesgos al organizar y localizar la documentación." data-categoria="gestion-tecnologia">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Gestión documental institucional" loading="lazy">
-        <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button> 
-        <span class="biz-video-label">ENTIDADES · GESTIÓN DOCUMENTAL</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Organización documental</h3>
-            <p><strong>Problema:</strong> documentos dispersos, duplicados y difíciles de localizar.</p>
-            <p><strong>Solución:</strong> definir criterios de clasificación, responsables y un repositorio digital organizado.</p>
-            <p><strong>Resultado esperado:</strong> acceso más ordenado y rápido a la información institucional.</p>
-            <span>Gestión + Tecnología</span>
-        </div>
-    </article>
+.biz-proyectos-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #fff0f0;
+}
 
-    <!-- 11. ABASTECIMIENTO -->
-    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y riesgos con una planificación y trazabilidad del abastecimiento." data-categoria="gestion-tecnologia">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/problema-publico.svg' %}" alt="Control de compras y abastecimiento" loading="lazy">
-        <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>    
-        <span class="biz-video-label">ABASTECIMIENTO · CONTROL DE COMPRAS</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Control de abastecimiento</h3>
-            <p><strong>Problema:</strong> requerimientos desordenados, compras urgentes y falta de seguimiento.</p>
-            <p><strong>Solución:</strong> organizar necesidades, responsables, fechas y registros de compras.</p>
-            <p><strong>Resultado esperado:</strong> mejor planificación y trazabilidad del abastecimiento.</p>
-            <span>Gestión + Tecnología</span>
-        </div>
-    </article>
+.biz-proyectos-video img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: none;
+}
 
-    <!-- 12. CIBERSEGURIDAD -->
-    <article class="biz-proyectos-card" data-beneficio="Busca reducir riesgos de fraude, suplantación y accesos no autorizados." data-categoria="tecnologia" data-beneficio="Busca reducir riesgos de fraude, suplantación y accesos no autorizados.">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/proyecto-ciberseguridad-foto.jpg' %}" alt="Protección digital de una empresa" loading="lazy">
-        <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>       
-        <span class="biz-video-label">CIBERSEGURIDAD · FRAUDES DIGITALES</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Protección contra fraudes digitales</h3>
-            <p><strong>Problema:</strong> cuentas vulnerables, mensajes fraudulentos y riesgos de suplantación.</p>
-            <p><strong>Solución:</strong> implementar controles de acceso, autenticación y mecanismos de detección de amenazas.</p>
-            <p><strong>Resultado esperado:</strong> mayor protección de cuentas e información.</p>
-            <span>Tecnología</span>
-        </div>
-    </article>
+/* BOTÓN PLAY */
 
-    <!-- 13. FINANZAS -->
-    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y dar mayor claridad para tomar decisiones financieras." data-categoria="gestion">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/proyecto-finanzas-foto.jpg' %}" alt="Organización financiera de un negocio" loading="lazy">
-        <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>    
-        <span class="biz-video-label">FINANZAS · FALTA DE CONTROL</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Organización financiera</h3>
-            <p><strong>Problema:</strong> desconocimiento de gastos, ingresos y rentabilidad del negocio.</p>
-            <p><strong>Solución:</strong> ordenar registros, clasificar gastos y establecer controles periódicos de caja.</p>
-            <p><strong>Resultado esperado:</strong> mayor claridad sobre la situación financiera para tomar decisiones.</p>
-            <span>Gestión</span>
-        </div>
-    </article>
+.biz-video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 3px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.96);
+    color: #d90000;
+    font-size: 19px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.2);
+    transition: transform .2s ease;
+}
 
-    <!-- 14. RESTAURANTE -->
-    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos mediante un mejor control y aprovechamiento de los insumos." data-categoria="gestion-tecnologia">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/caso-restaurante.svg' %}" alt="Control de insumos en restaurante" loading="lazy">
-            <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>    
-            <span class="biz-video-label">RESTAURANTE · DESPERDICIO DE INSUMOS</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Control de insumos</h3>
-            <p><strong>Problema:</strong> desperdicio de alimentos, compras excesivas y falta de control de existencias.</p>
-            <p><strong>Solución:</strong> organizar recetas, cantidades, inventario y registros de consumo.</p>
-            <p><strong>Resultado esperado:</strong> mejor aprovechamiento de insumos y control de costos.</p>
-            <span>Gestión + Tecnología</span>
-        </div>
-    </article>
+.biz-proyectos-card:hover .biz-video-play {
+    transform: translate(-50%, -50%);
+}
 
-    <!-- 15. SERVICIOS -->
-    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y evitar duplicidades en la programación de citas." data-categoria="gestion-tecnologia">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/caso-salon.svg' %}" alt="Organización de citas en un negocio de servicios" loading="lazy">
-        <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button> 
-        <span class="biz-video-label">SERVICIOS · CITAS Y ORGANIZACIÓN</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Organización de citas</h3>
-            <p><strong>Problema:</strong> citas duplicadas, olvidos y horarios mal distribuidos.</p>
-            <p><strong>Solución:</strong> establecer una agenda organizada, reglas de atención y recordatorios digitales.</p>
-            <p><strong>Resultado esperado:</strong> mejor organización del tiempo y atención al cliente.</p>
-            <span>Gestión + Tecnología</span>
-        </div>
-    </article>
+/* INFORMACIÓN */
 
-    <!-- 16. TIENDA DIGITAL -->
-    <article class="biz-proyectos-card" data-beneficio="Busca aumentar oportunidades de venta y ahorrar tiempo en la gestión de pedidos." data-categoria="tecnologia">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/caso-tienda-online.svg' %}" alt="Gestión digital de pedidos de una tienda" loading="lazy">
-        <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button> 
-        <span class="biz-video-label">COMERCIO DIGITAL · PEDIDOS</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Gestión de pedidos digitales</h3>
-            <p><strong>Problema:</strong> pedidos recibidos por distintos canales que se pierden o no se atienden a tiempo.</p>
-            <p><strong>Solución:</strong> implementar un sistema centralizado de pedidos y seguimiento de estados.</p>
-            <p><strong>Resultado esperado:</strong> mayor control de pedidos y atención más organizada.</p>
-            <span>Tecnología</span>
-        </div>
-    </article>
+.biz-proyectos-content {
+    padding: 10px;
+}
 
-    <!-- 17. SERVICIOS PROFESIONALES -->
-    <article class="biz-proyectos-card" data-beneficio="Busca ahorrar tiempo y mejorar la continuidad del seguimiento comercial." data-categoria="gestion">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/caso-profesional.svg' %}" alt="Seguimiento de clientes y expedientes profesionales" loading="lazy">
-        <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button>  
-        <span class="biz-video-label">SERVICIOS PROFESIONALES · SEGUIMIENTO</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Seguimiento de clientes</h3>
-            <p><strong>Problema:</strong> falta de control de compromisos, documentos y fechas de atención.</p>
-            <p><strong>Solución:</strong> definir etapas de atención, responsables y un registro centralizado de cada cliente.</p>
-            <p><strong>Resultado esperado:</strong> seguimiento más ordenado y mejor continuidad del servicio.</p>
-            <span>Gestión</span>
-        </div>
-    </article>
+.biz-proyectos-content h3 {
+    color: #d90000;
+    font-size: 13px;
+    margin: 0 0 5px;
+}
 
-    <!-- 18. PEQUEÑOS NEGOCIOS -->
-    <article class="biz-proyectos-card" data-beneficio="Busca reducir costos y mejorar el control diario del negocio." data-categoria="gestion">
-        <div class="biz-proyectos-video">
-            <img src="{% static 'web/img/caso-pequeno-negocio.svg' %}" alt="Control de caja en pequeño negocio" loading="lazy">
-        <button type="button" class="biz-video-play"
-        aria-label="Ver presentación del caso">▶</button> 
-        <span class="biz-video-label">PEQUEÑOS NEGOCIOS · CONTROL DE CAJA</span>
-        </div>
-        <div class="biz-caso-detalle">
-            <h3>Control diario del negocio</h3>
-            <p><strong>Problema:</strong> ingresos y gastos sin registrar y desconocimiento del dinero disponible.</p>
-            <p><strong>Solución:</strong> establecer un control diario de caja, separar gastos y registrar movimientos.</p>
-            <p><strong>Resultado esperado:</strong> mayor claridad sobre el dinero y las operaciones del negocio.</p>
-            <span>Gestión + Tecnología</span>
-        </div>
-    </article>
+.biz-proyectos-content p {
+    color: #777;
+    font-size: 11px;
+    margin: 0;
+}
 
-</div>
+/* VER TODOS */
 
-    
+.biz-proyectos-mas {
+    text-align: center;
+    margin-top: 22px;
+}
 
-    <div class="biz-proyectos-mas">
-        <a href="#contacto">Cuéntanos qué problema quieres resolver</a>
-    </div>
+.biz-proyectos-mas a {
+    display: inline-block;
+    padding: 8px 25px;
+    color: #d90000;
+    border: 1px solid #d90000;
+    border-radius: 20px;
+    font-size: 12px;
+    text-decoration: none;
+    transition: .2s;
+}
 
-</section>
-<!-- Presentación visual de casos BizzSoft -->
-<div class="biz-video-modal" id="bizVideoModal" hidden>
-    <div class="biz-video-panel" role="dialog"
-         aria-modal="true" aria-labelledby="bizVideoTitulo">
+.biz-proyectos-mas a:hover {
+    color: #fff;
+    background: #d90000;
+}
 
-        <button type="button" class="biz-video-cerrar"
-                id="bizVideoCerrar" aria-label="Cerrar">×</button>
+/* ADAPTACIÓN A MÓVILES */
 
-        <div class="biz-video-escena">
-            <img id="bizVideoImagen" src="" alt="">
+@media (max-width: 900px) {
+    .biz-proyectos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
-            <div class="biz-video-overlay">
-                <span id="bizVideoPaso">01 / 03</span>
-                <h2 id="bizVideoTitulo"></h2>
-                <h3 id="bizVideoEtapa">El problema</h3>
-                <p id="bizVideoTexto"></p>
-                <p class="biz-video-beneficio" id="bizVideoBeneficio"></p>
-            </div>
-        </div>
+@media (max-width: 520px) {
+    .biz-proyectos-grid {
+        grid-template-columns: 1fr;
+    }
 
-        <div class="biz-video-controles">
-            <button type="button" id="bizVideoAnterior">Anterior</button>
-
-            <div class="biz-video-progreso">
-                <span id="bizVideoBarra"></span>
-            </div>
-
-            <button type="button" id="bizVideoSiguiente">Siguiente</button>
-        </div>
-
-        <p class="biz-video-nota">Propuesta de solución BizzSoft</p>
-    </div>
-</div>
-
-<section class="v19-capabilities" id="servicios">
-  <div class="v19-capabilities-inner">
-    <div class="v19-capabilities-head"><p class="v19-kicker">CÓMO PODEMOS AYUDAR</p><h2 class="v19-section-title">Primero entendemos la organización. Después elegimos cómo mejorarla.</h2></div>
-    <div class="v19-capabilities-grid biz-lineas-grid">
-      <article class="v19-capability">
-        <div class="v19-capability-icon">🏢</div>
-        <h3>Gestión empresarial</h3>
-        <p>Apoyamos a negocios en su organización, administración, planificación, ventas, control de inventarios, costos, operaciones y coordinación de equipos. Identificamos oportunidades para mejorar la productividad y el uso de los recursos.</p>
-        <a href="#contacto">Consultar sobre gestión empresarial →</a>
-      </article>
-      <article class="v19-capability">
-        <div class="v19-capability-icon">🏛️</div>
-        <h3>Gestión pública</h3>
-        <p>Analizamos oportunidades de mejora en entidades públicas: modernización de la gestión, planeamiento y seguimiento institucional, gestión administrativa, contrataciones públicas, gestión documental, transparencia, atención al ciudadano y calidad de los servicios públicos.</p>
-        <a href="#contacto">Consultar sobre gestión pública →</a>
-      </article>
-      <article class="v19-capability">
-        <div class="v19-capability-icon">💻</div>
-        <h3>Tecnología</h3>
-        <p>Evaluamos soluciones de software, aplicaciones, inteligencia artificial, análisis de datos, automatización y ciberseguridad. Incorporamos tecnología cuando responde a una necesidad identificada y aporta valor a un negocio o entidad pública.</p>
-        <a href="#contacto">Consultar una solución tecnológica →</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sectores-v11" id="sectores"><div class="sectores-v11-inner">
-  <div class="titulo-seccion"><p class="etiqueta">SOLUCIONES POR SECTOR</p><h2>Un enfoque para cada <span>sector y operación</span></h2><p>Atendemos negocios y entidades públicas. En el sector privado analizamos la organización, las ventas, los costos y las operaciones. En el sector público evaluamos la gestión institucional, la administración, los trámites, las contrataciones y la atención ciudadana para proponer mejoras viables, con tecnología o sin ella.</p></div>
-  <div class="sectores-v11-grid">
-    <article><div class="sector-v11-icono">🛍️</div><h3>Comercio y ventas</h3><p>Inventario, punto de venta, catálogo digital, clientes, pedidos y seguimiento comercial.</p><button class="demo-boton" data-pregunta="tengo un comercio y quiero mejorar ventas, inventario y atención al cliente, con o sin tecnología">Analizar este sector</button></article>
-    <article><div class="sector-v11-icono">🏗️</div><h3>Construcción e ingeniería</h3><p>Control de obras, presupuestos, materiales, avances, mantenimiento y reportes técnicos.</p><button class="demo-boton" data-pregunta="trabajo en construcción o ingeniería y quiero mejorar el control de obras, materiales o mantenimiento">Analizar este sector</button></article>
-    <article><div class="sector-v11-icono">🏭</div><h3>Industria y producción</h3><p>Órdenes de producción, calidad, inventario, equipos y mantenimiento preventivo.</p><button class="demo-boton" data-pregunta="tengo una empresa industrial y quiero mejorar producción, equipos y mantenimiento">Analizar este sector</button></article>
-    <article><div class="sector-v11-icono">🚚</div><h3>Transporte y logística</h3><p>Flota, mantenimiento, entregas, rutas, costos y operación.</p><button class="demo-boton" data-pregunta="tengo un negocio de transporte o logística y quiero reducir demoras y costos, con o sin tecnología">Analizar este sector</button></article>
-    <article><div class="sector-v11-icono">🔧</div><h3>Servicios técnicos</h3><p>Órdenes de servicio, visitas, técnicos, repuestos y atención posventa.</p><button class="demo-boton" data-pregunta="tengo una empresa de servicios técnicos y quiero organizar órdenes, técnicos y clientes">Analizar este sector</button></article>
-    <article><div class="sector-v11-icono">🏥</div><h3>Servicios profesionales</h3><p>Citas, expedientes, clientes, documentos, pagos y seguimiento de casos.</p><button class="demo-boton" data-pregunta="tengo un negocio de servicios profesionales y quiero mejorar la atención y gestión, con o sin tecnología">Analizar este sector</button></article>
-    <article><div class="sector-v11-icono">🏛️</div><h3>Entidades públicas</h3><p>Modernización institucional, planeamiento, gestión administrativa, contrataciones públicas, gestión documental, seguimiento de actividades y atención al ciudadano.</p><button class="demo-boton" data-pregunta="represento una entidad pública y quiero evaluar oportunidades de mejora en gestión institucional, administración, contrataciones o atención al ciudadano">Analizar este sector</button></article>
-    <article><div class="sector-v11-icono">💡</div><h3>Otros modelos de negocio</h3><p>Si tu actividad es diferente, podemos estudiar el problema y evaluar una solución a medida.</p><button class="demo-boton" data-pregunta="tengo otro tipo de negocio y quiero evaluar una solución adecuada, con o sin tecnología">Analizar este sector</button></article>
-  </div>
-</div></section>
+    .biz-proyectos-video {
+        aspect-ratio: 16 / 9;
+    }
+}
 
 
 
+/* BizzSoft: casos sectoriales en formato de miniatura tipo video */
+.biz-proyectos-section{padding:48px 20px;background:#fff;scroll-margin-top:85px}
+.biz-proyectos-intro{max-width:1080px;margin:0 auto 22px;text-align:left}
+.biz-proyectos-intro h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.8px;color:#d90000;margin:8px 0 10px}
+.biz-proyectos-intro>p:last-child{font-size:14px;line-height:1.65;color:#555;max-width:720px}
+.biz-proyectos-filtros{max-width:1080px;margin:0 auto 20px;display:flex;flex-wrap:wrap;gap:10px}
+.biz-proyectos-filtros button{background:#fff;color:#d90000;border:1px solid #e6a0a0;border-radius:5px;padding:8px 14px;font-size:12px;cursor:pointer;transition:all .2s ease}
+.biz-proyectos-filtros button:hover,.biz-proyectos-filtros button.filtro-activo{background:#d90000;color:#fff;border-color:#d90000}
+.biz-proyectos-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.biz-proyectos-card{min-width:0;border:1px solid #eee;border-radius:11px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.07);transition:transform .22s ease,box-shadow .22s ease}
+.biz-proyectos-card:hover{transform:translateY(-4px);box-shadow:0 9px 22px rgba(217,0,0,.12)}
+.biz-proyectos-video{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:0;background:#fff0f0;overflow:hidden;cursor:default;text-align:left}
+.biz-proyectos-video img{display:block;width:100%;height:100%!important;object-fit:cover!important;transition:none}
+.biz-proyectos-card:hover .biz-proyectos-video img{transform:none}
+.biz-video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;padding-left:3px;border-radius:50%;background:rgba(255,255,255,.97);color:#d90000;font-size:20px;box-shadow:0 2px 12px rgba(0,0,0,.24);transition:transform .2s ease}
+.biz-proyectos-card:hover .biz-video-play{transform:translate(-50%,-50%)}
+.biz-video-label{position:absolute;left:9px;bottom:8px;padding:5px 7px;border-radius:4px;background:rgba(255,255,255,.92);color:#b70000;font-size:9px;font-weight:800;letter-spacing:.3px}
+.biz-proyectos-content{padding:11px 12px 13px}
+.biz-proyectos-content h3{margin:0 0 5px;color:#d90000;font-size:13px;line-height:1.35;letter-spacing:0}
+.biz-proyectos-content p{margin:0 0 5px;min-height:0;color:#777;font-size:11px;line-height:1.4}
+.biz-problema-resumen{display:block;color:#555;font-size:11px;line-height:1.45}
+.biz-proyectos-mas{text-align:center;margin-top:22px}
+.biz-proyectos-mas a{display:inline-block;padding:9px 25px;border:1px solid #d90000;border-radius:22px;color:#d90000;background:#fff;text-decoration:none;font-size:12px;transition:all .2s}
+.biz-proyectos-mas a:hover{background:#d90000;color:#fff}
+/* Mantener la galería de proyectos ordenada como en el diseño anterior */
+.biz-proyectos-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.biz-proyectos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:560px){.biz-proyectos-grid{grid-template-columns:1fr;gap:14px}}
+.biz-proyectos-content{padding:12px 14px 15px}
 
-<section class="demo-seccion biz-oculto" id="herramientas"><div class="titulo-seccion"><p class="etiqueta">NO SOLO TE CONTAMOS LO QUE PODEMOS HACER</p><h2>Prueba cómo <span>trabaja BizSoft</span></h2><p class="prueba-v12-intro">Estas demostraciones te permiten experimentar algunas de nuestras capacidades antes de conversar sobre una solución para tu empresa.</p></div>
-<div class="grid-demos grid-demos-v11">
 
-<article class="demo-card"><div class="demo-icono">🛡️</div><span>DEMO FUNCIONAL</span><h3>BizSoft AntiFraude</h3><p>Organiza señales de phishing, suplantación, páginas falsas o anuncios sospechosos.</p><button class="demo-boton" data-pregunta="quiero analizar un posible fraude digital">Probar AntiFraude</button></article>
-<article class="demo-card"><div class="demo-icono">📈</div><span>DEMO PREDICTIVA</span><h3>Predictor de Ventas</h3><p>Ingresa ventas anteriores y obtén una estimación orientativa mediante una tendencia lineal sencilla.</p><button class="demo-boton" type="button" id="abrir-predictor">Probar predictor</button></article>
-</div></section>
+/* BIZSSOFT: POSICIONAMIENTO DE CONSULTORIA Y DIAGNOSTICO */
+.hero-bizsoft .hero-copy .hero-subtitulo-comercial {
+    font-weight: 600;
+}
+.hero-bizsoft .hero-copy .hero-descripcion {
+    max-width: 610px;
+}
+.hero-bizsoft .hero-confianza span {
+    font-weight: 500;
+}
+.v19-intro .v19-intro-inner > p:last-child {
+    max-width: 820px;
+    line-height: 1.75;
+}
+.conversion-v12 .conversion-v12-inner > p:not(.etiqueta):not(.microconfianza-v12) {
+    max-width: 760px;
+    line-height: 1.75;
+}
 
-<section class="seccion" id="nosotros">
-  <div class="titulo-seccion">
-    <p class="etiqueta">NOSOTROS</p>
-    <h2>Somos BizzSoft. <span>Creemos en soluciones que parten de entender cada realidad.</span></h2>
-    <p>Somos una consultoría independiente orientada a la gestión empresarial y la gestión pública. La experiencia en gestión pública y el conocimiento de la gestión organizacional forman parte de nuestra perspectiva para comprender distintas realidades institucionales. Identificamos problemas, analizamos sus causas y planteamos alternativas viables de organización, gestión o tecnología, según lo que cada entidad o negocio realmente necesite.</p>
-  </div>
-</section>
+/* ======================================
+   BIZSSOFT - PRESENTACIÓN DE CASOS
+   ====================================== */
 
-<section class="conversion-v12"><div class="conversion-v12-inner"><p class="etiqueta">DE PROBLEMA A PROYECTO</p><h2>¿Quieres descubrir qué puede mejorar en <span>tu organización?</span></h2><p>Cuéntanos qué está ocurriendo. BizzSoft puede evaluar cómo funciona tu negocio o entidad pública, identificar problemas que quizá no se han detectado y proponer mejoras de gestión. Si la solución requiere tecnología, plantearemos una alternativa adecuada. Si no la requiere, nos enfocaremos en mejoras de gestión y organización.</p><div class="hero-acciones"><a class="btn-principal-comercial" href="https://wa.me/{{ whatsapp_number }}?text=Hola%20BizzSoft,%20quiero%20solicitar%20una%20soluci%C3%B3n%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer">Solicitar una solución</a><a class="btn-secundario-comercial" href="#proyectos">Explorar nuestras capacidades</a></div><p class="microconfianza-v12">Atendemos negocios y entidades públicas de distintos sectores. La solución puede ser de gestión, tecnológica o una combinación.</p></div></section>
+.biz-video-modal[hidden] {
+    display: none !important;
+}
 
-<section class="contacto-wrap contacto-v11" id="contacto"><div class="titulo-seccion"><p class="etiqueta">SOLICITA UNA SOLUCIÓN</p><h2>Conversemos sobre <span>tu organización</span></h2><p>Si representas un negocio o una entidad pública, cuéntanos qué problema necesitas resolver, a quién afecta y qué resultado buscas. BizzSoft puede ayudarte a comprender la situación y plantear acciones de mejora con tecnología o sin ella.</p></div>
-<form id="leadForm" class="lead-form"><div class="dos-columnas"><label>Nombre*<input name="nombre" required placeholder="Tu nombre"></label><label>Empresa o proyecto<input name="empresa" placeholder="Opcional"></label><label>Correo<input name="email" type="email" placeholder="tu@correo.com"></label><label>Teléfono / WhatsApp<input name="telefono" placeholder="+51 ..."></label></div><label>¿Qué situación te gustaría que evaluemos en tu organización?*<textarea name="necesidad" required rows="5" placeholder="Cuéntanos qué está ocurriendo, a quién afecta o qué te gustaría que revisemos"></textarea></label><button type="submit">Solicitar contacto de BizzSoft</button><p id="leadEstado" class="lead-estado"></p></form></section>
-</main>
-<footer><div class="footer-marca"><img src="{% static 'web/img/bizzsoft-logo-ciberseguridad_ok.png' %}" alt="Escudo BizzSoft"><div><h3>BizzSoft</h3><p>Gestión y soluciones para negocios y entidades públicas, con tecnología o sin ella.</p></div></div><p>© 2026 BizzSoft • Perú</p></footer>
-<script src="{% static 'web/js/main.js' %}"></script>
+.biz-video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(35, 0, 0, .88);
+}
 
-{% if whatsapp_number %}
-<a class="whatsapp-flotante" href="https://wa.me/{{ whatsapp_number }}?text=Hola%20BizzSoft,%20quisiera%20informaci%C3%B3n%20sobre%20sus%20soluciones." target="_blank" rel="noopener noreferrer" aria-label="Contactar a BizzSoft por WhatsApp">
-  <span class="whatsapp-flotante-icono" aria-hidden="true">✆</span><span>Escríbenos por WhatsApp</span>
-</a>
-{% endif %}
+.biz-video-panel {
+    position: relative;
+    width: min(850px, 100%);
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
 
-<!-- Modal demostrativo: Predictor de Ventas -->
-<div class="predictor-modal" id="predictor-modal" hidden>
-  <div class="predictor-panel" role="dialog" aria-modal="true" aria-labelledby="predictor-titulo">
-    <button class="predictor-cerrar" id="predictor-cerrar" type="button" aria-label="Cerrar">×</button>
-    <p class="etiqueta">DEMO DE MACHINE LEARNING / ANALÍTICA PREDICTIVA</p>
-    <h2 id="predictor-titulo">Predictor de ventas</h2>
-    <p>Ingresa tus ventas de los últimos 6 meses. Esta demo calcula una tendencia lineal para mostrar cómo BizSoft puede convertir datos históricos en una estimación. No garantiza ventas futuras.</p>
-    <div class="predictor-grid">
-      <label>Mes 1 <input class="venta-mes" type="number" min="0" step="0.01" placeholder="5000"></label>
-      <label>Mes 2 <input class="venta-mes" type="number" min="0" step="0.01" placeholder="5400"></label>
-      <label>Mes 3 <input class="venta-mes" type="number" min="0" step="0.01" placeholder="5700"></label>
-      <label>Mes 4 <input class="venta-mes" type="number" min="0" step="0.01" placeholder="6100"></label>
-      <label>Mes 5 <input class="venta-mes" type="number" min="0" step="0.01" placeholder="6500"></label>
-      <label>Mes 6 <input class="venta-mes" type="number" min="0" step="0.01" placeholder="6900"></label>
-    </div>
-    <button class="btn-principal-comercial" id="calcular-prediccion" type="button">Calcular estimación</button>
-    <div class="predictor-resultado" id="predictor-resultado" hidden></div>
-    <a class="btn-secundario-comercial predictor-contacto" href="https://wa.me/{{ whatsapp_number }}?text=Hola%20BizzSoft,%20quiero%20consultar%20por%20un%20predictor%20de%20ventas%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer" id="predictor-contacto">Quiero un predictor para mi empresa</a>
-  </div>
-</div>
+.biz-video-cerrar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    color: #c90000;
+    font-size: 27px;
+    cursor: pointer;
+}
 
-</body>
-</html>
+.biz-video-escena {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #300000;
+    overflow: hidden;
+}
 
+.biz-video-escena img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.biz-video-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 35px;
+    color: #fff;
+    background: linear-gradient(
+        transparent 5%,
+        rgba(35, 0, 0, .88)
+    );
+}
+
+.biz-video-overlay span {
+    font-size: 12px;
+    font-weight: 800;
+    color: white;
+}
+
+.biz-video-overlay h2 {
+    color: white;
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.biz-video-overlay h3 {
+    color: white;
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.biz-video-overlay p {
+    color: white;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 650px;
+}
+
+.biz-video-controles {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px 8px;
+}
+
+.biz-video-controles button {
+    padding: 9px 13px;
+    border: 1px solid #c90000;
+    border-radius: 5px;
+    background: white;
+    color: #c90000;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.biz-video-controles button:hover {
+    background: #c90000;
+    color: white;
+}
+
+.biz-video-progreso {
+    flex: 1;
+    height: 5px;
+    background: #f3dddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.biz-video-progreso span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #d90000;
+    transition: width .3s;
+}
+
+.biz-video-nota {
+    padding: 0 15px 12px;
+    margin: 0;
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+}
+
+.biz-video-play {
+    cursor: pointer;
+    border: none;
+}
+
+@media (max-width: 600px) {
+    .biz-video-overlay {
+        padding: 18px;
+    }
+
+    .biz-video-overlay h2 {
+        font-size: 21px;
+    }
+
+    .biz-video-overlay h3 {
+        font-size: 16px;
+    }
+
+    .biz-video-overlay p {
+        font-size: 12px;
+    }
+
+    .biz-video-controles {
+        gap: 7px;
+        padding: 12px;
+    }
+
+    .biz-video-controles button {
+        padding: 8px;
+        font-size: 11px;
+    }
+}
+
+/* Ocultar detalles debajo de las miniaturas.
+   Los datos se conservan para la presentación. */
+
+.biz-caso-detalle {
+    display: none !important;
+}
+
+
+/* Resumen de los cuatro beneficios que BizzSoft busca generar */
+.biz-beneficios-resumen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto 0;
+}
+
+.biz-beneficios-resumen span {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    border: 1px solid #d71920;
+    border-radius: 999px;
+    background: #fff;
+    color: #c90000;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.biz-video-overlay .biz-video-beneficio {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,.45);
+    color: #fff;
+    font-weight: 700;
+}
+
+
+/* BizzSoft - ajuste de portada: mas espacio para el texto en escritorio */
+@media (min-width: 901px) {
+  .hero-bizsoft {
+    padding: 76px 32px 64px !important;
+  }
+  .hero-bizsoft .hero-principal {
+    width: 100%;
+    max-width: 1280px;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    gap: 42px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-bizsoft .hero-copy {
+    text-align: left !important;
+    min-width: 0;
+  }
+  .hero-bizsoft .hero-copy h1 {
+    max-width: 720px !important;
+    font-size: clamp(44px, 4.5vw, 66px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -2.5px !important;
+    margin: 18px 0 20px !important;
+  }
+  .hero-bizsoft .hero-copy .hero-subtitulo-comercial,
+  .hero-bizsoft .hero-copy .hero-descripcion {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 690px !important;
+  }
+  .hero-bizsoft .hero-copy .hero-acciones {
+    justify-content: flex-start !important;
+  }
+  .hero-bizsoft .hero-confianza {
+    justify-content: flex-start !important;
+  }
+  .hero-bizsoft .hero-imagen-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+}
