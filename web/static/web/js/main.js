@@ -342,3 +342,4 @@ if (leadForm) {
         if (!modal.hidden && evento.key === "ArrowRight" && siguiente) siguiente.click();
     });
 })();
+
