@@ -936,3 +936,88 @@ footer p{color:var(--gris)!important}
     min-width: 0;
   }
 }
+
+
+
+/* =========================================
+   PRODUCTOS BIZZSOFT
+   ========================================= */
+.bizz-productos {
+    padding: 76px 6%;
+    background: #fff;
+}
+.bizz-productos-intro {
+    max-width: 850px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+.bizz-productos-intro h2 {
+    margin: 12px 0;
+    color: #252525;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2;
+}
+.bizz-productos-intro > p:last-child {
+    color: #666;
+    line-height: 1.7;
+}
+.bizz-productos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+.bizz-producto-card {
+    padding: 30px 25px;
+    border: 1px solid #eee;
+    border-top: 4px solid #d92332;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(0,0,0,.045);
+}
+.bizz-producto-icono {
+    margin-bottom: 18px;
+    font-size: 36px;
+}
+.bizz-producto-card h3 {
+    margin: 0 0 12px;
+    color: #252525;
+    font-size: 21px;
+}
+.bizz-producto-card p {
+    min-height: 82px;
+    color: #666;
+    line-height: 1.7;
+}
+.bizz-producto-card a,
+.bizz-productos-cta a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #d92332;
+    font-weight: 700;
+    text-decoration: none;
+}
+.bizz-producto-card a:hover,
+.bizz-productos-cta a:hover {
+    text-decoration: underline;
+}
+.bizz-productos-cta {
+    margin-top: 35px;
+    text-align: center;
+}
+.bizz-productos-cta p {
+    color: #444;
+    font-weight: 600;
+}
+@media (max-width: 800px) {
+    .bizz-productos-grid {
+        grid-template-columns: 1fr;
+    }
+    .bizz-producto-card p {
+        min-height: 0;
+    }
+    .bizz-productos {
+        padding: 55px 6%;
+    }
+}

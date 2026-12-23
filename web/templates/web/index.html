@@ -4,22 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BizzSoft | Consultoría empresarial y de gestión pública</title>
+    <title>BizzSoft | Productos y servicios para empresas y entidades públicas</title>
     <link rel="icon" type="image/png" href="{% static 'web/img/favicon-bizsoft-v14.png' %}?v=14">
-    <meta name="description" content="En BizzSoft observamos, analizamos e identificamos oportunidades de mejora en negocios y entidades públicas. Diseñamos soluciones mediante gestión, tecnología o ambas.">
+    <meta name="description" content="BizzSoft ofrece productos y servicios para negocios y entidades públicas: comercialización de productos, consultoría, gestión y soluciones tecnológicas.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="{{ canonical_url }}">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_PE">
     <meta property="og:site_name" content="BizzSoft">
-    <meta property="og:title" content="BizzSoft | Encontramos oportunidades. Diseñamos soluciones.">
-    <meta property="og:description" content="Consultoría empresarial y de gestión pública. Identificamos oportunidades de mejora y diseñamos soluciones mediante gestión, tecnología o ambas.">
+    <meta property="og:title" content="BizzSoft | Productos y servicios para empresas y entidades públicas">
+    <meta property="og:description" content="Ofrecemos productos y servicios para negocios y entidades públicas, adaptados a sus necesidades.">
     <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:image" content="{{ social_image_url }}">
     <meta property="og:image:alt" content="Logo de BizzSoft">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="BizzSoft | Encontramos oportunidades. Diseñamos soluciones.">
-    <meta name="twitter:description" content="Identificamos oportunidades de mejora en negocios y entidades públicas. Diseñamos soluciones mediante gestión, tecnología o ambas.">
+    <meta name="twitter:description" content="Productos y servicios para negocios y entidades públicas. Comercialización, gestión, consultoría y tecnología.">
     <meta name="twitter:image" content="{{ social_image_url }}">
     <script type="application/ld+json">{{ structured_data|safe }}</script>
     <link rel="stylesheet" href="{% static 'web/css/estilos.css' %}">
@@ -28,7 +28,7 @@
 <header class="header">
     <nav class="navbar">
         <a class="marca" href="#inicio"><img class="logo-header" src="{% static 'web/img/bizzsoft-logo-ciberseguridad_ok.png' %}" alt="Escudo BizzSoft"></a>
-        <div class="menu"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div>
+        <div class="menu"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div>
         <a class="boton-cotizar" href="https://wa.me/{{ whatsapp_number }}?text=Hola%20BizzSoft,%20quiero%20solicitar%20una%20soluci%C3%B3n." target="_blank" rel="noopener noreferrer">Solicitar una solución</a>
     </nav>
 </header>
@@ -36,12 +36,12 @@
 <section class="hero hero-bizsoft" id="inicio">
   <div class="hero-principal">
     <div class="hero-copy">
-      <p class="etiqueta">CONSULTORÍA EMPRESARIAL · GESTIÓN PÚBLICA · TECNOLOGÍA</p>
-      <h1>Encontramos oportunidades. <span>Diseñamos soluciones.</span></h1>
-      <p class="hero-subtitulo-comercial">Identificamos oportunidades de mejora en negocios y entidades públicas.</p>
-      <p class="hero-descripcion">Observamos y analizamos cómo funciona cada organización para comprender sus necesidades, reconocer oportunidades de mejora y diseñar alternativas que generen valor. Podemos trabajar desde la gestión, incorporar tecnología o combinar ambas, según la realidad y los objetivos de cada negocio o entidad pública.</p>
-      <div class="hero-acciones"><a class="btn-principal-comercial" href="https://wa.me/{{ whatsapp_number }}?text=Hola%20BizzSoft,%20quiero%20conversar%20sobre%20oportunidades%20de%20mejora%20para%20mi%20organizaci%C3%B3n." target="_blank" rel="noopener noreferrer">Conversemos sobre tu organización</a><a class="btn-secundario-comercial" href="#proyectos">Explorar soluciones</a></div>
-      <div class="hero-confianza"><span>🔎 Observamos</span><span>🧠 Analizamos</span><span>🧩 Diseñamos soluciones</span></div>
+      <p class="etiqueta">PRODUCTOS · SERVICIOS · SOLUCIONES</p>
+      <h1>Productos y servicios para <span>tu organización.</span></h1>
+      <p class="hero-subtitulo-comercial">Ofrecemos productos y servicios para negocios y entidades públicas.</p>
+      <p class="hero-descripcion">Comercializamos productos y trabajamos con proveedores y aliados para acercar distintas alternativas a nuestros clientes. También brindamos servicios de consultoría, gestión y tecnología, de acuerdo con las necesidades de cada organización.</p>
+      <div class="hero-acciones"><a class="btn-principal-comercial" href="#productos">Conocer nuestros productos</a><a class="btn-secundario-comercial" href="#servicios">Conocer nuestros servicios</a></div>
+      <div class="hero-confianza"><span>Productos</span><span>Servicios</span><span>Soluciones</span></div>
     </div>
     <div class="hero-imagen-wrap"><img class="hero-imagen" src="{% static 'web/img/bizsoft-negocio-industria.jpg' %}" alt="Profesionales analizando oportunidades de mejora en una organización"><div class="hero-imagen-etiqueta"><strong>De las oportunidades a las soluciones</strong><span>Gestión · Tecnología</span></div></div>
   </div>
@@ -420,9 +420,46 @@
     </div>
 </div>
 
+
+<section class="bizz-productos" id="productos" aria-labelledby="productos-titulo">
+    <div class="bizz-productos-intro">
+        <p class="v19-kicker">NUESTROS PRODUCTOS</p>
+        <h2 id="productos-titulo">Productos para diferentes necesidades.</h2>
+        <p>Comercializamos productos para empresas y organizaciones, trabajando con proveedores y aliados comerciales para acercar distintas alternativas a nuestros clientes.</p>
+    </div>
+
+    <div class="bizz-productos-grid">
+        <article class="bizz-producto-card">
+            <div class="bizz-producto-icono" aria-hidden="true">⚡</div>
+            <h3>Equipos y materiales eléctricos</h3>
+            <p>Cajas eléctricas, tableros, componentes y materiales para instalaciones y proyectos.</p>
+            <a href="https://wa.me/{{ whatsapp_number }}?text=Hola%20BizzSoft,%20quiero%20informaci%C3%B3n%20sobre%20equipos%20y%20materiales%20el%C3%A9ctricos." target="_blank" rel="noopener noreferrer">Consultar producto →</a>
+        </article>
+
+        <article class="bizz-producto-card">
+            <div class="bizz-producto-icono" aria-hidden="true">⚙️</div>
+            <h3>Maquinaria y equipos</h3>
+            <p>Maquinaria industrial, máquinas de coser, herramientas y equipos para distintas actividades.</p>
+            <a href="https://wa.me/{{ whatsapp_number }}?text=Hola%20BizzSoft,%20quiero%20informaci%C3%B3n%20sobre%20maquinaria%20y%20equipos." target="_blank" rel="noopener noreferrer">Consultar producto →</a>
+        </article>
+
+        <article class="bizz-producto-card">
+            <div class="bizz-producto-icono" aria-hidden="true">📦</div>
+            <h3>Productos y suministros</h3>
+            <p>Bolsas para mascotas, materiales, suministros y otros productos para negocios.</p>
+            <a href="https://wa.me/{{ whatsapp_number }}?text=Hola%20BizzSoft,%20quiero%20informaci%C3%B3n%20sobre%20productos%20y%20suministros." target="_blank" rel="noopener noreferrer">Consultar producto →</a>
+        </article>
+    </div>
+
+    <div class="bizz-productos-cta">
+        <p>¿Buscas un producto diferente?</p>
+        <a href="https://wa.me/{{ whatsapp_number }}?text=Hola%20BizzSoft,%20estoy%20buscando%20un%20producto%20y%20quisiera%20consultar." target="_blank" rel="noopener noreferrer">Solicitar información</a>
+    </div>
+</section>
+
 <section class="v19-capabilities" id="servicios">
   <div class="v19-capabilities-inner">
-    <div class="v19-capabilities-head"><p class="v19-kicker">CÓMO PODEMOS AYUDAR</p><h2 class="v19-section-title">Primero comprendemos la organización. Después diseñamos cómo mejorarla.</h2></div>
+    <div class="v19-capabilities-head"><p class="v19-kicker">NUESTROS SERVICIOS</p><h2 class="v19-section-title">Servicios para atender las necesidades de cada organización.</h2></div>
     <div class="v19-capabilities-grid biz-lineas-grid">
       <article class="v19-capability">
         <div class="v19-capability-icon">🏢</div>
@@ -474,7 +511,7 @@
   <div class="titulo-seccion">
     <p class="etiqueta">NOSOTROS</p>
     <h2>Somos BizzSoft. <span>Encontramos oportunidades. Diseñamos soluciones.</span></h2>
-    <p>Somos una consultoría independiente orientada a negocios y entidades públicas. Nuestro enfoque parte de observar y comprender cómo funciona cada organización, analizar sus necesidades e identificar oportunidades que pueden pasar inadvertidas. Diseñamos alternativas viables desde la gestión, la tecnología o una combinación de ambas, según lo que realmente aporte valor.</p>
+    <p>BizzSoft es una empresa que ofrece productos y servicios para negocios y entidades públicas. Participamos en la comercialización de productos y trabajamos con proveedores y aliados comerciales para atender distintas necesidades. También brindamos servicios de consultoría, gestión y tecnología, buscando alternativas que aporten valor a cada organización.</p>
   </div>
 </section>
 
@@ -483,7 +520,7 @@
 <section class="contacto-wrap contacto-v11" id="contacto"><div class="titulo-seccion"><p class="etiqueta">SOLICITA UNA SOLUCIÓN</p><h2>Conversemos sobre <span>tu organización</span></h2><p>Si representas un negocio o una entidad pública, cuéntanos qué sucede, qué te gustaría mejorar o qué oportunidad deseas aprovechar. Podemos ayudarte a comprender la situación y diseñar alternativas mediante gestión, tecnología o ambas.</p></div>
 <form id="leadForm" class="lead-form"><div class="dos-columnas"><label>Nombre*<input name="nombre" required placeholder="Tu nombre"></label><label>Empresa o proyecto<input name="empresa" placeholder="Opcional"></label><label>Correo<input name="email" type="email" placeholder="tu@correo.com"></label><label>Teléfono / WhatsApp<input name="telefono" placeholder="+51 ..."></label></div><label>¿Qué situación u oportunidad te gustaría que evaluemos?*<textarea name="necesidad" required rows="5" placeholder="Cuéntanos qué está ocurriendo, a quién afecta o qué te gustaría que revisemos"></textarea></label><button type="submit">Solicitar contacto de BizzSoft</button><p id="leadEstado" class="lead-estado"></p></form></section>
 </main>
-<footer><div class="footer-marca"><img src="{% static 'web/img/bizzsoft-logo-ciberseguridad_ok.png' %}" alt="Escudo BizzSoft"><div><h3>BizzSoft</h3><p>Consultoría empresarial y de gestión pública. Encontramos oportunidades. Diseñamos soluciones.</p></div></div><p>© 2026 BizzSoft • Perú</p></footer>
+<footer><div class="footer-marca"><img src="{% static 'web/img/bizzsoft-logo-ciberseguridad_ok.png' %}" alt="Escudo BizzSoft"><div><h3>BizzSoft</h3><p>Productos y servicios para empresas y entidades públicas.</p></div></div><p>© 2026 BizzSoft • Perú</p></footer>
 <script src="{% static 'web/js/main.js' %}"></script>
 
 {% if whatsapp_number %}
